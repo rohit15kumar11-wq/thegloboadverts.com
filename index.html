@@ -10,7 +10,7 @@
 
   <!-- Open Graph / Social Sharing -->
   <meta property="og:title" content="THE GLOBO ADVERTS — Digital Marketing &amp; Branding Agency" />
-  <meta property="og:description" content="Strategic insights, creative branding, and targeted digital campaigns built to grow your brand." />
+  <meta property="og:description" content="Ideas That Connect. Brands That Grow. Strategic insights, creative branding, and targeted digital campaigns." />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://thegloboadverts.com/" />
   <meta property="og:image" content="assets/logo.jpg" />
@@ -20,17 +20,17 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=3" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
-  <!-- Cinematic Brand Intro Splash (~2.2s) -->
+  <!-- Cinematic Brand Intro Splash (~2.2s, pure CSS auto-dismiss + instant Skip) -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="Welcome to THE GLOBO ADVERTS">
     <div class="intro-bg-glow" aria-hidden="true"></div>
     <div class="intro-inner">
       <div class="intro-logo-wrap">
         <div class="intro-ring intro-ring-1"></div>
         <div class="intro-ring intro-ring-2"></div>
-        <img src="assets/logo.jpg" alt="THE GLOBO ADVERTS" class="intro-logo" />
+        <img src="assets/logo.jpg" onerror="this.onerror=null;this.src='logo.jpg';" alt="THE GLOBO ADVERTS" class="intro-logo" />
       </div>
       <div class="intro-title">
         <span>THE GLOBO</span>
@@ -41,13 +41,13 @@
         <div class="intro-progress-bar"></div>
       </div>
     </div>
-    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');document.body.classList.remove('intro-active');setTimeout(function(){s.remove();},400);}">Skip →</button>
+    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');setTimeout(function(){s.remove();},400);}">Skip →</button>
   </div>
   <script>
     setTimeout(function(){
       var s=document.getElementById('introSplash');
-      if(s){s.classList.add('hide');document.body.classList.remove('intro-active');}
-    },2300);
+      if(s){s.classList.add('hide');}
+    },2250);
   </script>
 
   <!-- Ambient Background Glows -->
@@ -58,7 +58,7 @@
   <header class="navbar" id="navbar">
     <div class="container nav-inner">
       <a href="#home" class="brand" aria-label="THE GLOBO ADVERTS Home">
-        <img src="assets/logo.jpg" alt="THE GLOBO ADVERTS Logo" class="brand-logo" />
+        <img src="assets/logo.jpg" onerror="this.onerror=null;this.src='logo.jpg';" alt="THE GLOBO ADVERTS Logo" class="brand-logo" />
         <span class="brand-text">
           <span class="brand-white">THE GLOBO</span>
           <span class="brand-gold">ADVERTS</span>
@@ -133,7 +133,7 @@
             <div class="orbit-ring orbit-outer"></div>
             <div class="orbit-ring orbit-inner"></div>
             <div class="logo-card">
-              <img src="assets/logo.jpg" alt="THE GLOBO ADVERTS Emblem" />
+              <img src="assets/logo.jpg" onerror="this.onerror=null;this.src='logo.jpg';" alt="THE GLOBO ADVERTS Emblem" />
             </div>
             <div class="float-chip chip-top">
               <span class="chip-icon" aria-hidden="true">
@@ -165,7 +165,7 @@
       </div>
     </section>
 
-    <!-- Core Services -->
+    <!-- Core Services (with custom 16:9 visuals on every card) -->
     <section class="section" id="services">
       <div class="container">
         <div class="section-head reveal">
@@ -176,84 +176,129 @@
 
         <div class="services-grid">
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
-                <path d="m2 17 10 5 10-5"></path>
-                <path d="m2 12 10 5 10-5"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-branding.jpg" alt="Branding and Content" loading="lazy" />
             </div>
-            <h3>Branding &amp; Content</h3>
-            <p>Logo systems, visual identity, messaging, and strategic content designed so your brand looks unforgettable and connects fast.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 2 2 7l10 5 10-5-10-5Z"></path>
+                    <path d="m2 17 10 5 10-5"></path>
+                    <path d="m2 12 10 5 10-5"></path>
+                  </svg>
+                </div>
+                <h3>Branding &amp; Content</h3>
+              </div>
+              <p>Logo systems, visual identity, messaging, and strategic content designed so your brand looks unforgettable and connects fast.</p>
+            </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <rect x="2" y="3" width="20" height="14" rx="2"></rect>
-                <path d="M8 21h8"></path>
-                <path d="M12 17v4"></path>
-                <path d="m9 10 2 2 4-4"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-web.jpg" alt="Web Design and UI/UX" loading="lazy" />
             </div>
-            <h3>Web Design &amp; UI/UX</h3>
-            <p>Modern, mobile-first websites and clean UI/UX experiences engineered for clarity, speed, and better customer perception.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+                    <path d="M8 21h8"></path>
+                    <path d="M12 17v4"></path>
+                    <path d="m9 10 2 2 4-4"></path>
+                  </svg>
+                </div>
+                <h3>Web Design &amp; UI/UX</h3>
+              </div>
+              <p>Modern, mobile-first websites and clean UI/UX experiences engineered for clarity, speed, and better customer perception.</p>
+            </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="m3 11 18-5v12L3 14v-3z"></path>
-                <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-social.jpg" alt="Social Media Marketing" loading="lazy" />
             </div>
-            <h3>Social Media Marketing</h3>
-            <p>Consistent calendars, engaging Reels, Brand Galti tips, and festival creatives that turn attention into real enquiries.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="m3 11 18-5v12L3 14v-3z"></path>
+                    <path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"></path>
+                  </svg>
+                </div>
+                <h3>Social Media Marketing</h3>
+              </div>
+              <p>Consistent calendars, engaging Reels, Brand Galti tips, and festival creatives that turn attention into real enquiries.</p>
+            </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <circle cx="11" cy="11" r="8"></circle>
-                <path d="m21 21-4.3-4.3"></path>
-                <path d="M11 8v6"></path>
-                <path d="M8 11h6"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-seo.jpg" alt="SEO and PPC/SEM" loading="lazy" />
             </div>
-            <h3>SEO &amp; PPC/SEM</h3>
-            <p>Search engine optimization and targeted Meta &amp; Google ad campaigns built to boost visibility, traffic, and qualified leads.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="m21 21-4.3-4.3"></path>
+                    <path d="M11 8v6"></path>
+                    <path d="M8 11h6"></path>
+                  </svg>
+                </div>
+                <h3>SEO &amp; PPC/SEM</h3>
+              </div>
+              <p>Search engine optimization and targeted Meta &amp; Google ad campaigns built to boost visibility, traffic, and qualified leads.</p>
+            </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
-                <path d="M3 6h18"></path>
-                <path d="M16 10a4 4 0 0 1-8 0"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-ecommerce.jpg" alt="Ecommerce Solutions" loading="lazy" />
             </div>
-            <h3>Ecommerce Solutions</h3>
-            <p>End-to-end online store setup, product presentation, and performance marketing to help you sell more across India.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4Z"></path>
+                    <path d="M3 6h18"></path>
+                    <path d="M16 10a4 4 0 0 1-8 0"></path>
+                  </svg>
+                </div>
+                <h3>Ecommerce Solutions</h3>
+              </div>
+              <p>End-to-end online store setup, product presentation, and performance marketing to help you sell more across India.</p>
+            </div>
           </article>
 
           <article class="service-card reveal">
-            <div class="service-icon" aria-hidden="true">
-              <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <path d="M3 3v18h18"></path>
-                <path d="m19 9-5 5-4-4-3 3"></path>
-              </svg>
+            <div class="service-media">
+              <img src="assets/service-analytics.jpg" alt="Sales Funnels and Analytics" loading="lazy" />
             </div>
-            <h3>Sales Funnels &amp; Analytics</h3>
-            <p>Structured lead funnels, landing pages, and data-backed campaign optimization so every rupee works harder.</p>
+            <div class="service-body">
+              <div class="service-card-head">
+                <div class="service-icon" aria-hidden="true">
+                  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18"></path>
+                    <path d="m19 9-5 5-4-4-3 3"></path>
+                  </svg>
+                </div>
+                <h3>Sales Funnels &amp; Analytics</h3>
+              </div>
+              <p>Structured lead funnels, landing pages, and data-backed campaign optimization so every rupee works harder.</p>
+            </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- About Section -->
+    <!-- About Section (with editorial visual + 4 icon pillars) -->
     <section class="section section-alt" id="about">
       <div class="container about-grid">
         <div class="about-card reveal">
+          <div class="about-media">
+            <img src="assets/about-banner.jpg" alt="Strategic Insights Meets Creative Impact" loading="lazy" />
+          </div>
           <span class="section-tag">About Us</span>
           <h2>Strategic Insights Meets <span class="gradient-text">Creative Impact</span></h2>
           <p>
@@ -333,13 +378,17 @@
       </div>
     </section>
 
-    <!-- Process Section -->
+    <!-- Process Section (with wide 4-step roadmap visual) -->
     <section class="section" id="process">
       <div class="container">
         <div class="section-head reveal">
           <span class="section-tag">How We Work</span>
           <h2>From Idea to <span class="gradient-text">Launch in 4 Steps</span></h2>
           <p>A simple, structured workflow so your brand goes live faster and grows sustainably.</p>
+        </div>
+
+        <div class="process-media reveal">
+          <img src="assets/process-banner.jpg" alt="4-Step Launch Roadmap" loading="lazy" />
         </div>
 
         <div class="process-grid">
@@ -367,7 +416,7 @@
       </div>
     </section>
 
-    <!-- Work / Capabilities Showcase -->
+    <!-- Work / Capabilities Showcase (with full-bleed background images) -->
     <section class="section section-alt" id="showcase">
       <div class="container">
         <div class="section-head reveal">
@@ -377,25 +426,37 @@
         </div>
 
         <div class="showcase-grid">
-          <div class="showcase-card showcase-1 reveal">
-            <span class="showcase-label">Identity</span>
-            <h3>Brand Kits &amp; Logo Systems</h3>
-            <p>Logos, color palettes, social banners, and brand guidelines for instant recognition.</p>
+          <div class="showcase-card reveal">
+            <img class="showcase-bg" src="assets/showcase-brand.jpg" alt="Brand Kits and Logo Systems" loading="lazy" />
+            <div class="showcase-content">
+              <span class="showcase-label">Identity</span>
+              <h3>Brand Kits &amp; Logo Systems</h3>
+              <p>Logos, color palettes, social banners, and brand guidelines for instant recognition.</p>
+            </div>
           </div>
-          <div class="showcase-card showcase-2 reveal">
-            <span class="showcase-label">Social &amp; Festive</span>
-            <h3>Social Media &amp; Festival Posts</h3>
-            <p>High-engagement posts, carousels, and topical Indian festival creatives that build trust.</p>
+          <div class="showcase-card reveal">
+            <img class="showcase-bg" src="assets/showcase-social.jpg" alt="Social Media and Festival Posts" loading="lazy" />
+            <div class="showcase-content">
+              <span class="showcase-label">Social &amp; Festive</span>
+              <h3>Social Media &amp; Festival Posts</h3>
+              <p>High-engagement posts, carousels, and topical Indian festival creatives that build trust.</p>
+            </div>
           </div>
-          <div class="showcase-card showcase-3 reveal">
-            <span class="showcase-label">Performance</span>
-            <h3>Video Reels &amp; Ad Creatives</h3>
-            <p>Vertical explainer videos and conversion-focused ad sets built to drive calls and leads.</p>
+          <div class="showcase-card reveal">
+            <img class="showcase-bg" src="assets/showcase-video.jpg" alt="Video Reels and Ad Creatives" loading="lazy" />
+            <div class="showcase-content">
+              <span class="showcase-label">Performance</span>
+              <h3>Video Reels &amp; Ad Creatives</h3>
+              <p>Vertical explainer videos and conversion-focused ad sets built to drive calls and leads.</p>
+            </div>
           </div>
-          <div class="showcase-card showcase-4 reveal">
-            <span class="showcase-label">Next-Gen</span>
-            <h3>AI-Powered Visual Content</h3>
-            <p>Modern visual storytelling and informative carousels that keep your brand ahead of trends.</p>
+          <div class="showcase-card reveal">
+            <img class="showcase-bg" src="assets/showcase-ai.jpg" alt="AI-Powered Visual Content" loading="lazy" />
+            <div class="showcase-content">
+              <span class="showcase-label">Next-Gen</span>
+              <h3>AI-Powered Visual Content</h3>
+              <p>Modern visual storytelling and informative carousels that keep your brand ahead of trends.</p>
+            </div>
           </div>
         </div>
       </div>
@@ -488,7 +549,7 @@
     <div class="container footer-inner">
       <div class="footer-brand">
         <a href="#home" class="brand">
-          <img src="assets/logo.jpg" alt="THE GLOBO ADVERTS Logo" class="brand-logo" />
+          <img src="assets/logo.jpg" onerror="this.onerror=null;this.src='logo.jpg';" alt="THE GLOBO ADVERTS Logo" class="brand-logo" />
           <span class="brand-text">
             <span class="brand-white">THE GLOBO</span>
             <span class="brand-gold">ADVERTS</span>
@@ -519,6 +580,6 @@
     </svg>
   </a>
 
-  <script src="script.js?v=3"></script>
+  <script src="script.js?v=4"></script>
 </body>
 </html>
