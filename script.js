@@ -81,6 +81,15 @@ if ('IntersectionObserver' in window) {
   revealElements.forEach((el) => el.classList.add('visible'));
 }
 
+// FAQ Accordion
+document.querySelectorAll('.faq-q').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    const item = btn.closest('.faq-item');
+    const isOpen = item.classList.toggle('open');
+    btn.setAttribute('aria-expanded', String(isOpen));
+  });
+});
+
 // Inquiry form handlers (WhatsApp + Email)
 const inquiryForm = document.getElementById('inquiryForm');
 const emailBtn = document.getElementById('emailBtn');
@@ -130,4 +139,269 @@ if (emailBtn) {
     window.location.href = `mailto:thegloboadverts@gmail.com?subject=${subject}&body=${body}`;
     formNote.textContent = 'Opening your email app with your enquiry...';
   });
+}
+
+// Smart Chat + Free Browser Voice Assistant (zero backend cost)
+const chatLauncher = document.getElementById('chatLauncher');
+const chatPanel = document.getElementById('chatPanel');
+const chatClose = document.getElementById('chatClose');
+const chatMessages = document.getElementById('chatMessages');
+const chatForm = document.getElementById('chatForm');
+const chatInput = document.getElementById('chatInput');
+const chatQuick = document.getElementById('chatQuick');
+const chatMicBtn = document.getElementById('chatMicBtn');
+const chatVoiceToggle = document.getElementById('chatVoiceToggle');
+
+const WA_NUMBER = '919310028162';
+let voiceReplyEnabled = false;
+let chatStarted = false;
+let leadStep = null; // null | 'name' | 'phone' | 'need'
+const leadData = { name: '', phone: '', need: '' };
+
+function speakText(text) {
+  if (!voiceReplyEnabled || !('speechSynthesis' in window)) return;
+  try {
+    window.speechSynthesis.cancel();
+    const clean = text.replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').trim();
+    const utter = new SpeechSynthesisUtterance(clean);
+    utter.lang = /[\u0900-\u097F]/.test(clean) ? 'hi-IN' : 'en-IN';
+    utter.rate = 1.0;
+    window.speechSynthesis.speak(utter);
+  } catch (e) {
+    // Ignore speech errors on unsupported browsers
+  }
+}
+
+function addMsg(html, sender = 'bot', speak = true) {
+  if (!chatMessages) return;
+  const div = document.createElement('div');
+  div.className = `chat-msg ${sender}`;
+  div.innerHTML = html;
+  chatMessages.appendChild(div);
+  chatMessages.scrollTop = chatMessages.scrollHeight;
+  if (sender === 'bot' && speak) speakText(html);
+}
+
+function escapeHtml(str) {
+  return str.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+}
+
+function waLink(message) {
+  return `https://wa.me/${WA_NUMBER}?text=${encodeURIComponent(message)}`;
+}
+
+function startLeadCapture() {
+  leadStep = 'name';
+  addMsg('Sure! I’ll send your request straight to our team on WhatsApp.<br><br>First, what is your <strong>name</strong>?');
+}
+
+function handleLeadStep(text) {
+  if (leadStep === 'name') {
+    leadData.name = text;
+    leadStep = 'phone';
+    addMsg(`Nice to meet you, <strong>${escapeHtml(text)}</strong>! What is your <strong>phone or WhatsApp number</strong>?`);
+    return true;
+  }
+  if (leadStep === 'phone') {
+    leadData.phone = text;
+    leadStep = 'need';
+    addMsg('Got it! Which <strong>service</strong> do you need? (e.g., Branding, Website, Social Media, SEO, Ads, Ecommerce)');
+    return true;
+  }
+  if (leadStep === 'need') {
+    leadData.need = text;
+    leadStep = null;
+    const summary = `Hello The Globo Adverts!\nName: ${leadData.name}\nPhone: ${leadData.phone}\nRequirement: ${leadData.need}`;
+    addMsg(
+      `Perfect, <strong>${escapeHtml(leadData.name)}</strong>! Tap below to send your enquiry on WhatsApp:<br>` +
+      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink(summary)}">Send on WhatsApp →</a>`
+    );
+    return true;
+  }
+  return false;
+}
+
+function getBotReply(raw) {
+  const q = raw.toLowerCase();
+
+  if (/(book|callback|call back|quote|estimate|hire|interested|start|project|enquiry|inquiry|baat|sampark)/.test(q)) {
+    startLeadCapture();
+    return null;
+  }
+  if (/(service|offer|what do you do|kya karte|kaam|seo|web|site|design|ui|ux|brand|logo|social|insta|reel|ppc|sem|ad|ads|meta|google|ecom|shopify|funnel|content)/.test(q)) {
+    return (
+      `We offer <strong>end-to-end digital solutions</strong>:<br>` +
+      `• Branding &amp; Content<br>• Web Design &amp; UI/UX<br>• Social Media Marketing &amp; Reels<br>` +
+      `• SEO &amp; PPC/SEM (Meta, Google, LinkedIn Ads)<br>• Ecommerce Solutions<br>• Sales Funnels &amp; Analytics<br><br>` +
+      `Want a custom quote? Tap <strong>Book Callback</strong> or chat directly:<br>` +
+      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! I want to know more about your services.')}">Chat on WhatsApp →</a>`
+    );
+  }
+  if (/(price|pricing|cost|rate|charge|package|budget|kitna|paisa|fee)/.test(q)) {
+    return (
+      `Pricing depends on your goals and scope—whether it's a single service (like a Logo/Website) or a monthly Social Media &amp; Ads plan.<br><br>` +
+      `Tell me your requirement and I'll send a custom quote on WhatsApp:<br>` +
+      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! Please share pricing for my business.')}">Get Custom Quote →</a>`
+    );
+  }
+  if (/(location|where|address|office|city|noida|ghaziabad|delhi|kahan|kidhar)/.test(q)) {
+    return `We are based in <strong>Greater Noida West &amp; Ghaziabad (Delhi NCR)</strong>, and we work remotely with startups and businesses <strong>across India</strong>.`;
+  }
+  if (/(process|how|work|step|timeline|time|days|fast|kitne din)/.test(q)) {
+    return (
+      `Our 4-step process: <strong>Discovery → Strategy → Execution → Optimize &amp; Scale</strong>.<br>` +
+      `Most landing pages &amp; starter brand kits go live in <strong>5–10 days</strong>, and ad campaigns launch in <strong>3–5 days</strong>.`
+    );
+  }
+  if (/(client|brand|portfolio|rohit|founder|experience|work sample|50\+|proof)/.test(q)) {
+    return (
+      `Backed by <strong>Rohit Kumar’s 7+ years</strong> of experience and <strong>50+ brands &amp; leaders</strong> (including YouWeCan, RedChief, UnoMinda, Jamna Auto, Namaste India, Svayam, and more).<br><br>` +
+      `<a class="chat-link" target="_blank" rel="noopener noreferrer" href="https://rohit15kumar11.myportfolio.com/home">View Rohit's Portfolio ↗</a>`
+    );
+  }
+  if (/(contact|phone|number|mobile|whatsapp|email|mail|call)/.test(q)) {
+    return (
+      `You can reach us directly anytime:<br>` +
+      `📞 <a class="chat-link" href="tel:+919310028162">+91-9310028162</a><br>` +
+      `✉️ <a class="chat-link" href="mailto:thegloboadverts@gmail.com">thegloboadverts@gmail.com</a><br>` +
+      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts!')}">Open WhatsApp →</a>`
+    );
+  }
+  if (/(hi|hello|hey|namaste|hlo|good morning|good evening)/.test(q)) {
+    return `Hello! 👋 How can I help grow your brand today? Ask about <strong>Services, Pricing, Process, Location</strong>, or tap <strong>Book Callback</strong>.`;
+  }
+  return (
+    `Thanks for asking! Our team can help you directly with that.<br>` +
+    `Tap <strong>Book Callback</strong> to leave your name &amp; number, or message us right now:<br>` +
+    `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! Question: ' + raw)}">Ask on WhatsApp →</a>`
+  );
+}
+
+function sendUserMessage(text) {
+  const clean = text.trim();
+  if (!clean) return;
+  addMsg(escapeHtml(clean), 'user', false);
+  if (chatInput) chatInput.value = '';
+
+  setTimeout(() => {
+    if (leadStep && !/^(cancel|stop|reset)$/i.test(clean)) {
+      handleLeadStep(clean);
+      return;
+    }
+    if (/^(cancel|stop|reset)$/i.test(clean)) {
+      leadStep = null;
+      addMsg('No problem! Ask me anything else or tap a quick option below.');
+      return;
+    }
+    const reply = getBotReply(clean);
+    if (reply) addMsg(reply, 'bot', true);
+  }, 260);
+}
+
+function openChat() {
+  if (!chatPanel || !chatLauncher) return;
+  chatPanel.classList.add('open');
+  chatPanel.setAttribute('aria-hidden', 'false');
+  chatLauncher.setAttribute('aria-expanded', 'true');
+  if (!chatStarted) {
+    chatStarted = true;
+    addMsg(
+      'Hi! 👋 Welcome to <strong>THE GLOBO ADVERTS</strong>.<br>Ask me anything about our services, pricing, process, or tap the <strong>🎤 mic</strong> to speak!',
+      'bot',
+      false
+    );
+  }
+  setTimeout(() => chatInput && chatInput.focus(), 120);
+}
+
+function closeChat() {
+  if (!chatPanel || !chatLauncher) return;
+  chatPanel.classList.remove('open');
+  chatPanel.setAttribute('aria-hidden', 'true');
+  chatLauncher.setAttribute('aria-expanded', 'false');
+  if ('speechSynthesis' in window) window.speechSynthesis.cancel();
+}
+
+if (chatLauncher) {
+  chatLauncher.addEventListener('click', () => {
+    chatPanel.classList.contains('open') ? closeChat() : openChat();
+  });
+}
+if (chatClose) chatClose.addEventListener('click', closeChat);
+
+if (chatForm) {
+  chatForm.addEventListener('submit', (e) => {
+    e.preventDefault();
+    sendUserMessage(chatInput.value);
+  });
+}
+
+if (chatQuick) {
+  chatQuick.querySelectorAll('button').forEach((btn) => {
+    btn.addEventListener('click', () => sendUserMessage(btn.dataset.q || btn.textContent));
+  });
+}
+
+if (chatVoiceToggle) {
+  chatVoiceToggle.addEventListener('click', () => {
+    voiceReplyEnabled = !voiceReplyEnabled;
+    chatVoiceToggle.textContent = voiceReplyEnabled ? '🔊' : '🔇';
+    chatVoiceToggle.setAttribute('aria-pressed', String(voiceReplyEnabled));
+    if (!voiceReplyEnabled && 'speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+  });
+}
+
+// Browser Voice Input (Free Web Speech API)
+const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+if (chatMicBtn) {
+  if (!SpeechRecognition) {
+    chatMicBtn.title = 'Voice input not supported in this browser (try Chrome/Edge)';
+    chatMicBtn.addEventListener('click', () => {
+      addMsg('Voice input works best in <strong>Chrome or Edge</strong>. You can type here or call <a class="chat-link" href="tel:+919310028162">+91-9310028162</a>.');
+    });
+  } else {
+    const recognition = new SpeechRecognition();
+    recognition.lang = 'en-IN';
+    recognition.interimResults = false;
+    recognition.maxAlternatives = 1;
+    let listening = false;
+
+    recognition.onstart = () => {
+      listening = true;
+      chatMicBtn.classList.add('listening');
+      if (chatInput) chatInput.placeholder = 'Listening... speak now';
+    };
+    recognition.onend = () => {
+      listening = false;
+      chatMicBtn.classList.remove('listening');
+      if (chatInput) chatInput.placeholder = 'Ask anything or tap mic...';
+    };
+    recognition.onerror = () => {
+      listening = false;
+      chatMicBtn.classList.remove('listening');
+      if (chatInput) chatInput.placeholder = 'Ask anything or tap mic...';
+    };
+    recognition.onresult = (event) => {
+      const transcript = event.results[0][0].transcript;
+      // Turn on spoken reply automatically when user uses the mic
+      if (!voiceReplyEnabled) {
+        voiceReplyEnabled = true;
+        if (chatVoiceToggle) {
+          chatVoiceToggle.textContent = '🔊';
+          chatVoiceToggle.setAttribute('aria-pressed', 'true');
+        }
+      }
+      sendUserMessage(transcript);
+    };
+
+    chatMicBtn.addEventListener('click', () => {
+      if (listening) {
+        recognition.stop();
+      } else {
+        try { recognition.start(); } catch (e) {}
+      }
+    });
+  }
 }

@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=10" />
+  <link rel="stylesheet" href="styles.css?v=11" />
 </head>
 <body>
   <!-- Cinematic Brand Intro Splash (~2.2s, pure CSS auto-dismiss + instant Skip) -->
@@ -958,6 +958,60 @@
     </svg>
   </a>
 
-  <script src="script.js?v=7"></script>
+  <!-- Smart Chat + Free Voice Assistant Widget -->
+  <div class="chat-widget" id="chatWidget">
+    <div class="chat-panel" id="chatPanel" role="dialog" aria-label="The Globo Adverts Smart Assistant" aria-hidden="true">
+      <div class="chat-header">
+        <div class="chat-head-left">
+          <img src="logo.jpg" onerror="this.onerror=null;this.src='assets/logo.jpg';" alt="Globo" class="chat-avatar" />
+          <div>
+            <strong>Globo Assistant</strong>
+            <small><span class="chat-online-dot"></span> Instant Reply · Chat &amp; Voice</small>
+          </div>
+        </div>
+        <div class="chat-head-actions">
+          <button type="button" class="chat-icon-btn" id="chatVoiceToggle" title="Toggle voice replies" aria-label="Toggle voice replies" aria-pressed="false">🔇</button>
+          <button type="button" class="chat-icon-btn" id="chatClose" title="Close chat" aria-label="Close chat">✕</button>
+        </div>
+      </div>
+
+      <div class="chat-messages" id="chatMessages" aria-live="polite"></div>
+
+      <div class="chat-quick" id="chatQuick">
+        <button type="button" data-q="Our Services">Services</button>
+        <button type="button" data-q="Pricing">Pricing</button>
+        <button type="button" data-q="Location">Location</button>
+        <button type="button" data-q="How we work">Process</button>
+        <button type="button" data-q="Clients & Portfolio">50+ Brands</button>
+        <button type="button" data-q="Book a free callback" class="chat-quick-cta">Book Callback</button>
+      </div>
+
+      <form class="chat-input-bar" id="chatForm">
+        <button type="button" class="chat-mic-btn" id="chatMicBtn" title="Speak your question" aria-label="Speak your question">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"></path>
+            <path d="M19 10v2a7 7 0 0 1-14 0v-2"></path>
+            <line x1="12" x2="12" y1="19" y2="22"></line>
+          </svg>
+        </button>
+        <input type="text" id="chatInput" placeholder="Ask anything or tap mic..." autocomplete="off" />
+        <button type="submit" class="chat-send-btn" aria-label="Send message">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m22 2-7 20-4-9-9-4Z"></path>
+            <path d="M22 2 11 13"></path>
+          </svg>
+        </button>
+      </form>
+    </div>
+
+    <button type="button" class="chat-launcher" id="chatLauncher" aria-label="Open smart chat assistant" aria-expanded="false">
+      <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"></path>
+      </svg>
+      <span class="chat-launcher-label">Ask Globo</span>
+    </button>
+  </div>
+
+  <script src="script.js?v=11"></script>
 </body>
 </html>
