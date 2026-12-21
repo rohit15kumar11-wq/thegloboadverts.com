@@ -234,7 +234,14 @@ a {
 
 @media (prefers-reduced-motion: reduce) {
   .intro-splash { display: none; }
-  .orbit-outer { animation: none; }
+  .orbit-outer,
+  .service-media img,
+  .service-media::after,
+  .about-media img,
+  .process-media img,
+  .showcase-bg,
+  .floater,
+  .live-spark { animation: none; }
 }
 
 /* Ambient Background Glows (soft mixed multi-color aura) */
@@ -695,11 +702,142 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transition: transform 0.45s ease;
+  transform-origin: center center;
+  animation: kenBurnsA 6.5s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: filter 0.35s ease;
 }
 
+.service-card:nth-child(2n) .service-media img {
+  animation-name: kenBurnsB;
+  animation-duration: 7.5s;
+}
+
+.service-card:nth-child(3n) .service-media img {
+  animation-name: kenBurnsC;
+  animation-duration: 8.2s;
+}
+
+.service-media::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.16) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: glassSheen 4.4s ease-in-out infinite;
+}
+
+.service-card:nth-child(2) .service-media::after { animation-delay: 1.5s; }
+.service-card:nth-child(3) .service-media::after { animation-delay: 3s; }
+.service-card:nth-child(4) .service-media::after { animation-delay: 4.5s; }
+.service-card:nth-child(5) .service-media::after { animation-delay: 2.2s; }
+.service-card:nth-child(6) .service-media::after { animation-delay: 5.5s; }
+
 .service-card:hover .service-media img {
-  transform: scale(1.06);
+  filter: brightness(1.08) contrast(1.04);
+}
+
+/* Live Floating Motion Badges inside Social Media card */
+.live-floaters {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.floater {
+  position: absolute;
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  background: rgba(15, 17, 24, 0.72);
+  border: 1px solid rgba(255, 255, 255, 0.32);
+  backdrop-filter: blur(6px);
+  color: #ffffff;
+  box-shadow: 0 6px 18px rgba(0, 0, 0, 0.4);
+  animation: floatLoop 4.2s ease-in-out infinite;
+}
+
+.floater-heart {
+  top: 16%;
+  left: 10%;
+  color: #fb7185;
+  animation-duration: 3.6s;
+}
+
+.floater-bell {
+  top: 18%;
+  right: 12%;
+  color: #fbbf24;
+  animation-duration: 4.4s;
+  animation-delay: 0.7s;
+}
+
+.floater-share {
+  bottom: 18%;
+  right: 18%;
+  color: #38bdf8;
+  animation-duration: 4s;
+  animation-delay: 1.4s;
+}
+
+.floater-chat {
+  bottom: 16%;
+  left: 18%;
+  color: #a5b4fc;
+  animation-duration: 4.8s;
+  animation-delay: 0.3s;
+}
+
+/* Soft drifting ambient sparkles across visual media */
+.live-spark {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.85);
+  box-shadow: 0 0 12px rgba(255, 255, 255, 0.9), 0 0 18px rgba(99, 102, 241, 0.7);
+  animation: sparkDrift 5.5s ease-in-out infinite;
+}
+
+.s1 { top: 24%; left: 22%; animation-delay: 0s; }
+.s2 { top: 68%; left: 74%; animation-delay: 1.8s; }
+.s3 { top: 38%; left: 80%; animation-delay: 3.1s; }
+
+@keyframes kenBurnsA {
+  0% { transform: scale(1) translate(0%, 0%); }
+  50% { transform: scale(1.13) translate(-2.6%, -1.8%); }
+  100% { transform: scale(1.07) translate(2.4%, 1.2%); }
+}
+
+@keyframes kenBurnsB {
+  0% { transform: scale(1.06) translate(2.2%, -1.5%); }
+  50% { transform: scale(1.14) translate(-2%, 2%); }
+  100% { transform: scale(1) translate(0%, 0%); }
+}
+
+@keyframes kenBurnsC {
+  0% { transform: scale(1.03) translate(-2%, 1.5%); }
+  50% { transform: scale(1.13) translate(2.2%, -1.8%); }
+  100% { transform: scale(1.06) translate(-1%, 1%); }
+}
+
+@keyframes glassSheen {
+  0%, 45% { transform: translateX(-120%); }
+  100% { transform: translateX(130%); }
+}
+
+@keyframes floatLoop {
+  0%, 100% { transform: translateY(0px) scale(1); }
+  50% { transform: translateY(-14px) scale(1.12); }
+}
+
+@keyframes sparkDrift {
+  0%, 100% { opacity: 0.25; transform: translate(0, 0) scale(0.8); }
+  50% { opacity: 1; transform: translate(6px, -12px) scale(1.25); }
 }
 
 .service-body {
@@ -754,6 +892,8 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: kenBurnsB 7.5s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .about-card p {
@@ -848,6 +988,8 @@ h3 {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  animation: kenBurnsC 8s ease-in-out infinite alternate;
+  will-change: transform;
 }
 
 .process-grid {
@@ -919,7 +1061,14 @@ h3 {
   height: 100%;
   object-fit: cover;
   z-index: 0;
-  transition: transform 0.5s ease;
+  animation: kenBurnsA 7.2s ease-in-out infinite alternate;
+  will-change: transform;
+  transition: filter 0.4s ease;
+}
+
+.showcase-card:nth-child(2n) .showcase-bg {
+  animation-name: kenBurnsB;
+  animation-duration: 8.5s;
 }
 
 .showcase-card::after {
@@ -944,7 +1093,7 @@ h3 {
 }
 
 .showcase-card:hover .showcase-bg {
-  transform: scale(1.06);
+  filter: brightness(1.08);
 }
 
 .showcase-label {
