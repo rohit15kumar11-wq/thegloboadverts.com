@@ -136,7 +136,7 @@ if (emailBtn) {
     }
     const subject = encodeURIComponent(`New Enquiry: ${values.service} — ${values.name}`);
     const body = encodeURIComponent(buildText(values));
-    window.location.href = `mailto:thegloboadverts@gmail.com?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:hello@thegloboadverts.com?subject=${subject}&body=${body}`;
     formNote.textContent = 'Opening your email app with your enquiry...';
   });
 }
@@ -263,7 +263,7 @@ function getBotReply(raw) {
     return (
       `You can reach us directly anytime:<br>` +
       `📞 <a class="chat-link" href="tel:+919310028162">+91-9310028162</a><br>` +
-      `✉️ <a class="chat-link" href="mailto:thegloboadverts@gmail.com">thegloboadverts@gmail.com</a><br>` +
+      `✉️ <a class="chat-link" href="mailto:hello@thegloboadverts.com">hello@thegloboadverts.com</a><br>` +
       `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts!')}">Open WhatsApp →</a>`
     );
   }
