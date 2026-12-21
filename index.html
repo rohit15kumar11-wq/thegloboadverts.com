@@ -20,7 +20,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=3" />
 </head>
 <body>
   <!-- Cinematic Brand Intro Splash (~2.2s) -->
@@ -41,8 +41,14 @@
         <div class="intro-progress-bar"></div>
       </div>
     </div>
-    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro">Skip →</button>
+    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');document.body.classList.remove('intro-active');setTimeout(function(){s.remove();},400);}">Skip →</button>
   </div>
+  <script>
+    setTimeout(function(){
+      var s=document.getElementById('introSplash');
+      if(s){s.classList.add('hide');document.body.classList.remove('intro-active');}
+    },2300);
+  </script>
 
   <!-- Ambient Background Glows -->
   <div class="bg-glow bg-glow-1" aria-hidden="true"></div>
@@ -513,6 +519,6 @@
     </svg>
   </a>
 
-  <script src="script.js"></script>
+  <script src="script.js?v=3"></script>
 </body>
 </html>
