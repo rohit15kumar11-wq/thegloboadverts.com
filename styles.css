@@ -347,6 +347,38 @@ h3 {
   background: rgba(255, 255, 255, 0.11);
 }
 
+.btn-ghost {
+  background: transparent;
+  color: var(--text-muted);
+  border: 1px dashed rgba(255, 255, 255, 0.28);
+}
+
+.btn-ghost:hover {
+  transform: translateY(-2px);
+  color: #ffffff;
+  border-style: solid;
+  border-color: rgba(255, 255, 255, 0.65);
+  background: rgba(255, 255, 255, 0.06);
+}
+
+.process-grid-6 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+.cta-btn-group {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+@media (max-width: 980px) {
+  .process-grid-6 { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 680px) {
+  .process-grid-6 { grid-template-columns: 1fr; }
+}
+
 .btn-full {
   width: 100%;
 }
@@ -1964,9 +1996,12 @@ a.contact-item:hover {
     text-align: center;
   }
   .intro-tagline {
-    font-size: 0.88rem;
+    font-size: clamp(0.68rem, 3.1vw, 0.88rem);
+    letter-spacing: 0.015em;
+    white-space: nowrap;
     text-align: center;
-    padding-inline: 0.5rem;
+    padding-inline: 0.25rem;
+    max-width: 96vw;
   }
   .intro-inner {
     width: 100%;

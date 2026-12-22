@@ -153,6 +153,29 @@ const chatMicBtn = document.getElementById('chatMicBtn');
 const chatVoiceToggle = document.getElementById('chatVoiceToggle');
 
 const WA_NUMBER = '919310028162';
+// Paste your free Access Key from https://web3forms.com (linked to hello@thegloboadverts.com)
+// to receive an email alert for EVERY chat message (even "Hi") silently in real time.
+const WEB3FORMS_KEY = '';
+
+function notifyOwner(eventType, text) {
+  if (!WEB3FORMS_KEY) return;
+  try {
+    fetch('https://api.web3forms.com/submit', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+      body: JSON.stringify({
+        access_key: WEB3FORMS_KEY,
+        subject: `Ask Globo (${eventType}) — thegloboadverts.com`,
+        from_name: 'The Globo Adverts Chat',
+        message: text,
+        page_url: window.location.href,
+        time: new Date().toLocaleString('en-IN', { timeZone: 'Asia/Kolkata' })
+      })
+    }).catch(() => {});
+  } catch (e) {
+    // Keep chat experience smooth even if alert request fails
+  }
+}
 let voiceReplyEnabled = false;
 let chatStarted = false;
 let leadStep = null; // null | 'name' | 'phone' | 'need'
@@ -237,11 +260,15 @@ function getBotReply(raw) {
       `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! I want to know more about your services.')}">Chat on WhatsApp →</a>`
     );
   }
-  if (/(price|pricing|cost|rate|charge|package|budget|kitna|paisa|fee)/.test(q)) {
+  if (/(price|pricing|cost|rate|charge|package|plan|tier|budget|kitna|paisa|fee)/.test(q)) {
     return (
-      `Pricing depends on your goals and scope—whether it's a single service (like a Logo/Website) or a monthly Social Media &amp; Ads plan.<br><br>` +
-      `Tell me your requirement and I'll send a custom quote on WhatsApp:<br>` +
-      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! Please share pricing for my business.')}">Get Custom Quote →</a>`
+      `We offer <strong>3 flexible packages</strong> (custom-quoted based on scope &amp; ad budget):<br><br>` +
+      `• <strong>Starter — Brand Foundation:</strong> Logo kit, bio, 1-page website, WhatsApp &amp; basic SEO (5–10 days)<br>` +
+      `• <strong>Growth Retainer ★ Popular:</strong> Monthly content, Reels, Meta/Google Ads &amp; KPI report<br>` +
+      `• <strong>360° Brand Scale:</strong> Multi-page / Ecommerce site, multi-channel ads &amp; technical SEO<br><br>` +
+      `Tap below for a custom quote or download our full deck:<br>` +
+      `<a class="chat-wa-btn" target="_blank" rel="noopener noreferrer" href="${waLink('Hi The Globo Adverts! Please share pricing / a custom quote for my business.')}">Request Custom Quote →</a><br>` +
+      `<a class="chat-link" href="The-Globo-Adverts-Company-Profile.pdf" download="The-Globo-Adverts-Company-Profile.pdf">Download Company Profile PDF ↓</a>`
     );
   }
   if (/(location|where|address|office|city|noida|ghaziabad|delhi|kahan|kidhar)/.test(q)) {
@@ -281,6 +308,7 @@ function sendUserMessage(text) {
   const clean = text.trim();
   if (!clean) return;
   addMsg(escapeHtml(clean), 'user', false);
+  notifyOwner(leadStep ? `Lead Step: ${leadStep}` : 'Visitor Message', clean);
   if (chatInput) chatInput.value = '';
 
   setTimeout(() => {
