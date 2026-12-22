@@ -1264,13 +1264,14 @@ a.contact-item:hover {
 .footer-copy { text-align: right; font-size: 0.86rem; color: var(--text-dim); }
 .footer-domain { color: #ffffff; font-weight: 600; margin-top: 0.2rem; }
 
-/* Floating WhatsApp (stacked neatly above Smart Chat button) */
+/* Floating WhatsApp (bottom-left so Tawk.to + "We Are Here!" stays 100% clear on bottom-right) */
 .whatsapp-fab {
   position: fixed;
-  right: 24px;
-  bottom: 88px;
-  width: 52px;
-  height: 52px;
+  left: 22px;
+  right: auto;
+  bottom: 22px;
+  width: 54px;
+  height: 54px;
   border-radius: 50%;
   background: #25d366;
   color: #ffffff;
@@ -2103,8 +2104,9 @@ a.contact-item:hover {
     font-size: 0.86rem;
   }
   .whatsapp-fab {
-    bottom: 80px;
-    right: 22px;
+    bottom: 20px;
+    left: 18px;
+    right: auto;
     width: 48px;
     height: 48px;
   }
