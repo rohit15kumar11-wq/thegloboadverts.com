@@ -124,7 +124,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=22" />
+  <link rel="stylesheet" href="styles.css?v=23" />
 </head>
 <body>
   <!-- Cinematic Brand Intro Splash (~2.2s, pure CSS auto-dismiss + instant Skip) -->
@@ -1002,8 +1002,8 @@
               </div>
               <h3>5 Search Shifts Every Digital Marketer Must Master for 2027: SEO, GEO, AEO, AIO &amp; SXO</h3>
               <p class="blog-excerpt">Customers no longer search only on Google blue links—they ask AI assistants, voice search, and Maps. Master these 5 pillars to stay visible in 2027.</p>
-              <details class="blog-read">
-                <summary class="blog-btn">Read Full Guide</summary>
+              <details class="blog-read" data-blog-reader-item>
+                <summary class="blog-btn">Read Full Guide →</summary>
                 <div class="blog-body">
                   <div class="blog-table-wrap">
                     <table class="blog-table">
@@ -1043,8 +1043,8 @@
               </div>
               <h3>5 Social Media Mistakes Small Businesses in Noida &amp; Ghaziabad Make</h3>
               <p class="blog-excerpt">Posting randomly without a clear brand look or call-to-action silently costs you daily enquiries. Fix these five common gaps first.</p>
-              <details class="blog-read">
-                <summary class="blog-btn">Read Full Guide</summary>
+              <details class="blog-read" data-blog-reader-item>
+                <summary class="blog-btn">Read Full Guide →</summary>
                 <div class="blog-body">
                   <ol>
                     <li><strong>Posting without a clear offer:</strong> Festival wishes alone rarely bring buyers. Balance your grid: <em>40% educational tips, 30% proof/behind-the-scenes, 30% clear service offers</em> with a direct CTA like <em>“WhatsApp us for a quick audit.”</em></li>
@@ -1072,8 +1072,8 @@
               </div>
               <h3>Google Business Profile Checklist to Rank Higher in Delhi NCR</h3>
               <p class="blog-excerpt">Whether customers search in Greater Noida West, Noida, Ghaziabad, or Gurugram, a complete Google profile puts you directly on Maps.</p>
-              <details class="blog-read">
-                <summary class="blog-btn">Read Full Guide</summary>
+              <details class="blog-read" data-blog-reader-item>
+                <summary class="blog-btn">Read Full Guide →</summary>
                 <div class="blog-body">
                   <ol>
                     <li><strong>Keep status “Open with main hours”:</strong> Never leave your listing marked <em>Permanently closed</em> or without working hours—it immediately kills Maps visibility and calls.</li>
@@ -1101,8 +1101,8 @@
               </div>
               <h3>Meta Ads vs Google Ads: Where Should a Startup Spend First?</h3>
               <p class="blog-excerpt">Limited budget? Don’t split it blindly. Match the platform to whether customers already search for your service or need to discover it.</p>
-              <details class="blog-read">
-                <summary class="blog-btn">Read Full Guide</summary>
+              <details class="blog-read" data-blog-reader-item>
+                <summary class="blog-btn">Read Full Guide →</summary>
                 <div class="blog-body">
                   <div class="blog-table-wrap">
                     <table class="blog-table">
@@ -1127,7 +1127,7 @@
           </article>
         </div>
 
-        <div class="blog-cta-box reveal">
+        <div class="blog-cta-box reveal" id="blogSharedCta">
           <div class="blog-cta-top">
             <div>
               <strong>Want to grow your brand with THE GLOBO ADVERTS?</strong>
@@ -1343,6 +1343,85 @@
       <path d="M20.52 3.48A11.86 11.86 0 0 0 12.04 0C5.47 0 .12 5.35.12 11.92c0 2.1.55 4.15 1.6 5.96L0 24l6.3-1.65a11.88 11.88 0 0 0 5.74 1.46h.01c6.57 0 11.92-5.35 11.92-11.92 0-3.18-1.24-6.17-3.45-8.41ZM12.05 21.8h-.01a9.86 9.86 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.87 9.87 0 0 1-1.52-5.25c0-5.46 4.44-9.9 9.9-9.9 2.64 0 5.13 1.03 7 2.9a9.84 9.84 0 0 1 2.9 7c0 5.46-4.44 9.88-9.9 9.88Zm5.43-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.17-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.39-1.48-.88-.79-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.62-.92-2.21-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.8.37-.27.3-1.04 1.02-1.04 2.48s1.07 2.88 1.22 3.08c.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.13-.27-.2-.57-.35Z"/>
     </svg>
   </a>
+
+  <!-- Full-Page Single Blog Reader Overlay (shows 1 guide per screen with CTA, Disclaimer & PDF Save) -->
+  <div class="blog-reader-overlay" id="blogReaderOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full Blog Guide Reader">
+    <div class="blog-reader-bar">
+      <button type="button" class="br-back" id="brClose">← Back to All Guides</button>
+      <div class="br-actions">
+        <button type="button" class="br-pdf" id="brPrint">⬇ Save / Print PDF</button>
+        <button type="button" class="br-x" id="brCloseX" aria-label="Close article">×</button>
+      </div>
+    </div>
+    <article class="blog-reader-page" id="blogReaderContent"></article>
+  </div>
+
+  <script>
+    (function(){
+      var overlay = document.getElementById('blogReaderOverlay');
+      var content = document.getElementById('blogReaderContent');
+      var sharedCta = document.getElementById('blogSharedCta');
+      var closeBtn = document.getElementById('brClose');
+      var closeX = document.getElementById('brCloseX');
+      var printBtn = document.getElementById('brPrint');
+      if (!overlay || !content) return;
+
+      function openArticle(card) {
+        var img = card.querySelector('.blog-media img');
+        var tag = card.querySelector('.blog-tag');
+        var time = card.querySelector('.blog-time');
+        var title = card.querySelector('h3');
+        var excerpt = card.querySelector('.blog-excerpt');
+        var body = card.querySelector('.blog-body');
+        if (!title || !body) return;
+
+        var ctaClone = sharedCta ? sharedCta.innerHTML : '';
+        content.innerHTML =
+          (img ? '<div class="br-hero"><img src="' + img.currentSrc + '" alt="' + (img.alt || '') + '" /></div>' : '') +
+          '<div class="br-meta">' +
+            (tag ? '<span class="' + tag.className + '">' + tag.innerHTML + '</span>' : '') +
+            (time ? '<span class="blog-time">' + time.textContent + '</span>' : '') +
+          '</div>' +
+          '<h2 class="br-title">' + title.innerHTML + '</h2>' +
+          (excerpt ? '<p class="br-excerpt">' + excerpt.innerHTML + '</p>' : '') +
+          '<div class="br-body">' + body.innerHTML + '</div>' +
+          (ctaClone ? '<div class="br-cta-footer">' + ctaClone + '</div>' : '');
+
+        overlay.classList.add('open');
+        overlay.setAttribute('aria-hidden', 'false');
+        document.body.classList.add('br-lock');
+        overlay.scrollTop = 0;
+      }
+
+      function closeArticle() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('br-lock');
+      }
+
+      document.querySelectorAll('.blog-card .blog-read > summary').forEach(function(sum){
+        sum.addEventListener('click', function(e){
+          e.preventDefault();
+          var card = sum.closest('.blog-card');
+          if (card) openArticle(card);
+        });
+      });
+
+      document.querySelectorAll('.blog-card .blog-media, .blog-card h3').forEach(function(el){
+        el.style.cursor = 'pointer';
+        el.addEventListener('click', function(){
+          var card = el.closest('.blog-card');
+          if (card) openArticle(card);
+        });
+      });
+
+      closeBtn && closeBtn.addEventListener('click', closeArticle);
+      closeX && closeX.addEventListener('click', closeArticle);
+      overlay.addEventListener('click', function(e){ if (e.target === overlay) closeArticle(); });
+      document.addEventListener('keydown', function(e){ if (e.key === 'Escape' && overlay.classList.contains('open')) closeArticle(); });
+      printBtn && printBtn.addEventListener('click', function(){ window.print(); });
+    })();
+  </script>
 
   <script src="script.js?v=17"></script>
 
