@@ -1,4 +1,4 @@
-// Cinematic intro splash (~2.2s, skippable)
+// Intro splash (video-synced in index.html; respects reduced motion)
 const introSplash = document.getElementById('introSplash');
 const introSkip = document.getElementById('introSkip');
 
@@ -7,7 +7,7 @@ function closeIntro() {
   introSplash.classList.add('hide');
   document.body.classList.remove('intro-active');
   setTimeout(() => {
-    introSplash.remove();
+    if (introSplash && introSplash.parentNode) introSplash.remove();
   }, 800);
 }
 
@@ -18,12 +18,8 @@ if (introSplash) {
     closeIntro();
   } else {
     document.body.classList.add('intro-active');
-    const timer = setTimeout(closeIntro, 2300);
     if (introSkip) {
-      introSkip.addEventListener('click', () => {
-        clearTimeout(timer);
-        closeIntro();
-      });
+      introSkip.addEventListener('click', closeIntro);
     }
   }
 }
@@ -447,42 +443,4 @@ if (chatMicBtn) {
       }
     });
   }
-}
-
-// Interactive Waving Greeting Character (Sample)
-const greetBuddy = document.getElementById('greetBuddy');
-const greetAvatar = document.getElementById('greetAvatar');
-const greetClose = document.getElementById('greetClose');
-
-if (greetBuddy && greetAvatar) {
-  let autoCollapseTimer;
-
-  const setBubbleOpen = (open) => {
-    greetBuddy.classList.toggle('collapsed', !open);
-    greetAvatar.setAttribute('aria-expanded', String(open));
-    clearTimeout(autoCollapseTimer);
-  };
-
-  // Appear smoothly right after the 3s office greeter intro finishes
-  setTimeout(() => {
-    greetBuddy.classList.add('show');
-    greetAvatar.setAttribute('aria-expanded', 'true');
-    // Auto-collapse speech bubble after 8s so mobile stays clean
-    autoCollapseTimer = setTimeout(() => setBubbleOpen(false), 8000);
-  }, 3600);
-
-  greetAvatar.addEventListener('click', () => {
-    setBubbleOpen(greetBuddy.classList.contains('collapsed'));
-  });
-
-  if (greetClose) {
-    greetClose.addEventListener('click', (e) => {
-      e.stopPropagation();
-      setBubbleOpen(false);
-    });
-  }
-
-  greetBuddy.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', () => setBubbleOpen(false));
-  });
 }
