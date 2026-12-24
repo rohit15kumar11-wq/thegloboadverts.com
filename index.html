@@ -124,7 +124,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=29" />
+  <link rel="stylesheet" href="styles.css?v=30" />
 </head>
 <body>
   <!-- Cinematic Animated 3D Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
@@ -153,7 +153,7 @@
       </div>
       <p class="intro-tagline">Ideas That Connect. Brands That Grow.</p>
       <div class="intro-progress">
-        <div class="intro-progress-bar intro-progress-video"></div>
+        <div class="intro-progress-bar intro-progress-video" id="introProgressBar"></div>
       </div>
     </div>
     <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');setTimeout(function(){s.remove();},400);}">Skip →</button>
@@ -162,20 +162,41 @@
     (function(){
       var s=document.getElementById('introSplash');
       var v=document.getElementById('introGreeterVideo');
+      var bar=document.getElementById('introProgressBar');
       var closed=false;
+      var fallbackTimer=null;
       function closeIntro(){
         if(closed||!s) return;
         closed=true;
+        clearTimeout(fallbackTimer);
         s.classList.add('hide');
         setTimeout(function(){ if(s&&s.parentNode) s.remove(); }, 650);
       }
-      if(v){
-        v.addEventListener('ended', function(){ setTimeout(closeIntro, 250); });
-        var p=v.play();
-        if(p&&p.catch){ p.catch(function(){}); }
+      function armFallback(ms){
+        clearTimeout(fallbackTimer);
+        fallbackTimer=setTimeout(closeIntro, ms);
       }
-      // Fallback auto-dismiss so intro never gets stuck
-      setTimeout(closeIntro, 6500);
+      if(v){
+        v.addEventListener('loadedmetadata', function(){
+          if(v.duration && isFinite(v.duration)){
+            armFallback(Math.ceil((v.duration + 3.5) * 1000));
+          }
+        });
+        v.addEventListener('timeupdate', function(){
+          if(bar && v.duration && isFinite(v.duration)){
+            bar.style.width = Math.min(100, (v.currentTime / v.duration) * 100) + '%';
+          }
+        });
+        v.addEventListener('ended', function(){
+          if(bar) bar.style.width = '100%';
+          setTimeout(closeIntro, 450);
+        });
+        v.addEventListener('error', function(){ armFallback(2500); });
+        var p=v.play();
+        if(p&&p.catch){ p.catch(function(){ armFallback(4500); }); }
+      }
+      // Generous safety fallback only if video cannot load
+      armFallback(14000);
     })();
   </script>
 
