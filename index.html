@@ -124,7 +124,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=30" />
+  <link rel="stylesheet" href="styles.css?v=31" />
 </head>
 <body>
   <!-- Cinematic Animated 3D Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
@@ -1390,51 +1390,6 @@
     </svg>
   </a>
 
-  <!-- Interactive Waving Greeting Character (Sample) -->
-  <div class="greet-buddy" id="greetBuddy" aria-live="polite">
-    <button type="button" class="greet-avatar" id="greetAvatar" aria-label="Open greeting from The Globo Adverts" aria-expanded="false">
-      <svg class="buddy-svg" viewBox="0 0 80 80" width="52" height="52" aria-hidden="true">
-        <defs>
-          <linearGradient id="buddyBody" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1e293b"/>
-            <stop offset="100%" stop-color="#0f172a"/>
-          </linearGradient>
-          <linearGradient id="buddyAccent" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#38bdf8"/>
-            <stop offset="100%" stop-color="#f59e0b"/>
-          </linearGradient>
-        </defs>
-        <!-- Antenna -->
-        <line x1="40" y1="14" x2="40" y2="23" stroke="#38bdf8" stroke-width="2.5" stroke-linecap="round"/>
-        <circle cx="40" cy="11" r="4" fill="#f59e0b" class="buddy-dot"/>
-        <!-- Waving Right Arm -->
-        <g class="buddy-arm-wave">
-          <path d="M60 46 Q68 38 69 27" fill="none" stroke="#38bdf8" stroke-width="5.5" stroke-linecap="round"/>
-          <circle cx="69" cy="25" r="4.5" fill="#fde68a"/>
-        </g>
-        <!-- Left Arm -->
-        <path d="M20 48 Q13 52 14 58" fill="none" stroke="#38bdf8" stroke-width="5" stroke-linecap="round"/>
-        <!-- Head / Body Pod -->
-        <rect x="19" y="23" width="42" height="36" rx="16" fill="url(#buddyBody)" stroke="url(#buddyAccent)" stroke-width="2.5"/>
-        <!-- Glowing Visor -->
-        <rect x="25" y="31" width="30" height="17" rx="8" fill="#070a12"/>
-        <!-- Blinking Eyes -->
-        <circle cx="33" cy="39" r="3.4" fill="#38bdf8" class="buddy-eye"/>
-        <circle cx="47" cy="39" r="3.4" fill="#38bdf8" class="buddy-eye"/>
-        <!-- Smile -->
-        <path d="M36 44 Q40 47.5 44 44" fill="none" stroke="#fde68a" stroke-width="2" stroke-linecap="round"/>
-        <!-- Base Hover Glow -->
-        <ellipse cx="40" cy="65" rx="14" ry="3.5" fill="rgba(56,189,248,0.28)" class="buddy-shadow"/>
-      </svg>
-    </button>
-
-    <div class="greet-bubble" id="greetBubble" role="dialog" aria-label="Welcome message">
-      <button type="button" class="greet-close" id="greetClose" aria-label="Close greeting">×</button>
-      <p class="greet-title">Hi! Welcome 👋</p>
-      <p class="greet-text">Glad you're here at <strong>The Globo Adverts</strong>.</p>
-    </div>
-  </div>
-
   <!-- Full-Page Single Blog Reader Overlay (shows 1 guide per screen with CTA, Disclaimer & PDF Save) -->
   <div class="blog-reader-overlay" id="blogReaderOverlay" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Full Blog Guide Reader">
     <div class="blog-reader-bar">
@@ -1514,7 +1469,7 @@
     })();
   </script>
 
-  <script src="script.js?v=20"></script>
+  <script src="script.js?v=21"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
