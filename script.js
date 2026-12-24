@@ -448,3 +448,41 @@ if (chatMicBtn) {
     });
   }
 }
+
+// Interactive Waving Greeting Character (Sample)
+const greetBuddy = document.getElementById('greetBuddy');
+const greetAvatar = document.getElementById('greetAvatar');
+const greetClose = document.getElementById('greetClose');
+
+if (greetBuddy && greetAvatar) {
+  let autoCollapseTimer;
+
+  const setBubbleOpen = (open) => {
+    greetBuddy.classList.toggle('collapsed', !open);
+    greetAvatar.setAttribute('aria-expanded', String(open));
+    clearTimeout(autoCollapseTimer);
+  };
+
+  // Appear smoothly right after the intro splash finishes
+  setTimeout(() => {
+    greetBuddy.classList.add('show');
+    greetAvatar.setAttribute('aria-expanded', 'true');
+    // Auto-collapse speech bubble after 8s so mobile stays clean
+    autoCollapseTimer = setTimeout(() => setBubbleOpen(false), 8000);
+  }, 2900);
+
+  greetAvatar.addEventListener('click', () => {
+    setBubbleOpen(greetBuddy.classList.contains('collapsed'));
+  });
+
+  if (greetClose) {
+    greetClose.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setBubbleOpen(false);
+    });
+  }
+
+  greetBuddy.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', () => setBubbleOpen(false));
+  });
+}
