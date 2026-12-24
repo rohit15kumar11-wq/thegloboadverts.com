@@ -120,11 +120,6 @@ a {
   object-fit: cover;
   object-position: center 22%;
   display: block;
-  opacity: 0;
-  transition: opacity 0.25s ease;
-}
-.intro-greeter-video.ready {
-  opacity: 1;
 }
 .intro-greeter-img {
   animation: introGreeterZoom 3.4s ease-out forwards;

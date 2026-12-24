@@ -124,7 +124,9 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=32" />
+  <link rel="preload" as="image" href="intro-greeter.jpg" />
+  <link rel="preload" as="video" href="intro-greeter.mp4" type="video/mp4" />
+  <link rel="stylesheet" href="styles.css?v=33" />
 </head>
 <body>
   <!-- Cinematic Animated 3D Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
@@ -138,6 +140,7 @@
             id="introGreeterVideo"
             class="intro-greeter-video"
             src="intro-greeter.mp4"
+            poster="intro-greeter.jpg"
             autoplay
             muted
             playsinline
