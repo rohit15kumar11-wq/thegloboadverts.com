@@ -124,17 +124,19 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=26" />
+  <link rel="stylesheet" href="styles.css?v=28" />
 </head>
 <body>
-  <!-- Cinematic Brand Intro Splash (~2.2s, pure CSS auto-dismiss + instant Skip) -->
+  <!-- Cinematic 3s Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="Welcome to THE GLOBO ADVERTS">
+    <img src="assets/intro-greeter.jpg" alt="" class="intro-bg-blur" aria-hidden="true" />
     <div class="intro-bg-glow" aria-hidden="true"></div>
     <div class="intro-inner">
-      <div class="intro-logo-wrap">
-        <div class="intro-ring intro-ring-1"></div>
-        <div class="intro-ring intro-ring-2"></div>
-        <img src="logo.jpg" onerror="this.onerror=null;this.src='assets/logo.jpg';" alt="THE GLOBO ADVERTS" class="intro-logo" />
+      <div class="intro-greeter-stage">
+        <div class="intro-hi-pill" aria-hidden="true">Hi! <span class="intro-wave-hand">👋</span> Welcome</div>
+        <div class="intro-greeter-frame">
+          <img src="assets/intro-greeter.jpg" onerror="this.onerror=null;this.src='logo.jpg';" alt="THE GLOBO ADVERTS Team Member Waving Hello" class="intro-greeter-img" />
+        </div>
       </div>
       <div class="intro-title">
         <span>THE GLOBO</span>
@@ -151,7 +153,7 @@
     setTimeout(function(){
       var s=document.getElementById('introSplash');
       if(s){s.classList.add('hide');}
-    },2250);
+    },3050);
   </script>
 
   <!-- Ambient Background Glows -->
@@ -1385,11 +1387,7 @@
     <div class="greet-bubble" id="greetBubble" role="dialog" aria-label="Welcome message">
       <button type="button" class="greet-close" id="greetClose" aria-label="Close greeting">×</button>
       <p class="greet-title">Hi! Welcome 👋</p>
-      <p class="greet-text">Ready to grow your brand with <strong>The Globo Adverts</strong>?</p>
-      <div class="greet-actions">
-        <a href="#contact" class="greet-cta" id="greetStart">Start a Campaign</a>
-        <a href="#services" class="greet-link" id="greetServices">Services</a>
-      </div>
+      <p class="greet-text">Glad you're here at <strong>The Globo Adverts</strong>.</p>
     </div>
   </div>
 
@@ -1472,7 +1470,7 @@
     })();
   </script>
 
-  <script src="script.js?v=19"></script>
+  <script src="script.js?v=20"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">

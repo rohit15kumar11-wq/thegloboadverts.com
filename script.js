@@ -463,13 +463,13 @@ if (greetBuddy && greetAvatar) {
     clearTimeout(autoCollapseTimer);
   };
 
-  // Appear smoothly right after the intro splash finishes
+  // Appear smoothly right after the 3s office greeter intro finishes
   setTimeout(() => {
     greetBuddy.classList.add('show');
     greetAvatar.setAttribute('aria-expanded', 'true');
     // Auto-collapse speech bubble after 8s so mobile stays clean
     autoCollapseTimer = setTimeout(() => setBubbleOpen(false), 8000);
-  }, 2900);
+  }, 3600);
 
   greetAvatar.addEventListener('click', () => {
     setBubbleOpen(greetBuddy.classList.contains('collapsed'));

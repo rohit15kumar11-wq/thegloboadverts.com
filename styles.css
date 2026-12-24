@@ -75,8 +75,92 @@ a {
     radial-gradient(circle at 35% 35%, rgba(99, 102, 241, 0.22) 0%, transparent 55%),
     radial-gradient(circle at 68% 65%, rgba(245, 158, 11, 0.14) 0%, transparent 50%),
     #07080c;
-  animation: introAutoDismiss 0.65s 2.2s cubic-bezier(0.77, 0, 0.175, 1) forwards;
+  animation: introAutoDismiss 0.65s 3s cubic-bezier(0.77, 0, 0.175, 1) forwards;
   transition: opacity 0.45s ease, transform 0.55s ease, visibility 0.45s ease;
+  overflow: hidden;
+}
+
+.intro-bg-blur {
+  position: absolute;
+  inset: -12%;
+  width: 124%;
+  height: 124%;
+  object-fit: cover;
+  object-position: center 24%;
+  filter: blur(22px) brightness(0.32) saturate(1.15);
+  transform: scale(1.06);
+  pointer-events: none;
+}
+
+.intro-greeter-stage {
+  position: relative;
+  display: grid;
+  place-items: center;
+  margin-bottom: 1.25rem;
+}
+
+.intro-greeter-frame {
+  position: relative;
+  width: min(74vw, 290px);
+  aspect-ratio: 1 / 1;
+  border-radius: 28px;
+  padding: 4px;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(56, 189, 248, 0.7), rgba(245, 158, 11, 0.85));
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, 0.65),
+    0 0 42px rgba(56, 189, 248, 0.25),
+    0 0 60px rgba(245, 158, 11, 0.18);
+  animation: introPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  overflow: hidden;
+}
+
+.intro-greeter-img {
+  width: 100%;
+  height: 100%;
+  border-radius: 24px;
+  object-fit: cover;
+  object-position: center 22%;
+  display: block;
+  animation: introGreeterZoom 3.4s ease-out forwards;
+}
+
+@keyframes introGreeterZoom {
+  from { transform: scale(1.08); }
+  to { transform: scale(1); }
+}
+
+.intro-hi-pill {
+  position: absolute;
+  top: -16px;
+  left: -12px;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.42rem 0.9rem;
+  border-radius: 999px;
+  background: rgba(11, 15, 26, 0.95);
+  border: 1.5px solid rgba(253, 230, 138, 0.75);
+  color: #fde68a;
+  font-family: var(--font-display);
+  font-size: 0.9rem;
+  font-weight: 800;
+  letter-spacing: 0.02em;
+  box-shadow: 0 10px 28px rgba(0, 0, 0, 0.5), 0 0 18px rgba(245, 158, 11, 0.25);
+  animation: introPop 0.55s 0.25s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+.intro-wave-hand {
+  display: inline-block;
+  transform-origin: 70% 70%;
+  animation: introHandWave 1s ease-in-out infinite;
+}
+
+@keyframes introHandWave {
+  0%, 100% { transform: rotate(0deg); }
+  25% { transform: rotate(20deg); }
+  50% { transform: rotate(-10deg); }
+  75% { transform: rotate(16deg); }
 }
 
 .intro-splash.hide {
@@ -2942,37 +3026,12 @@ body.menu-open .greet-buddy {
   color: #fde68a;
 }
 .greet-text {
-  margin: 0 0 0.55rem;
+  margin: 0;
   font-size: 0.75rem;
   line-height: 1.4;
   color: #cbd5e1;
 }
 .greet-text strong { color: #f8fafc; }
-.greet-actions {
-  display: flex;
-  align-items: center;
-  gap: 0.45rem;
-}
-.greet-cta {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.34rem 0.68rem;
-  border-radius: 999px;
-  background: #ffffff;
-  color: #090a0f;
-  font-size: 0.7rem;
-  font-weight: 700;
-}
-.greet-link {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.34rem 0.58rem;
-  border-radius: 999px;
-  border: 1px solid rgba(255, 255, 255, 0.22);
-  color: #e2e8f0;
-  font-size: 0.7rem;
-  font-weight: 600;
-}
 @media (max-width: 680px) {
   .greet-buddy {
     left: 12px;
