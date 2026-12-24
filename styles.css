@@ -2071,76 +2071,77 @@ a.contact-item:hover {
     bottom: 20px;
   }
   .hero {
-    padding: 1.6rem 0 3rem;
+    padding: 1.05rem 0 2.6rem;
   }
   .hero-grid {
-    gap: 1.35rem;
+    gap: 1.05rem;
   }
   .orbit-wrap {
-    width: min(74vw, 248px);
+    width: min(62vw, 224px);
     margin-inline: auto;
   }
   .orbit-inner {
-    inset: 16px;
+    inset: 14px;
   }
   .logo-card {
     width: 78%;
   }
   .float-chip {
-    padding: 0.42rem 0.65rem;
-    gap: 0.45rem;
-    border-radius: 11px;
+    padding: 0.36rem 0.56rem;
+    gap: 0.4rem;
+    border-radius: 10px;
   }
   .chip-icon {
-    width: 28px;
-    height: 28px;
-    border-radius: 8px;
+    width: 24px;
+    height: 24px;
+    border-radius: 7px;
   }
-  .float-chip strong { font-size: 0.72rem; }
-  .float-chip small { font-size: 0.63rem; }
-  .chip-top { top: 4%; right: -2%; }
-  .chip-bottom { bottom: 4%; left: -2%; }
+  .float-chip strong { font-size: 0.68rem; }
+  .float-chip small { font-size: 0.59rem; }
+  .chip-top { top: -2%; right: -16%; }
+  .chip-bottom { bottom: -2%; left: -16%; }
   .hero-content {
     width: 100%;
     text-align: center;
   }
   .hero h1 {
-    font-size: clamp(1.88rem, 7.6vw, 2.4rem);
+    font-size: clamp(1.7rem, 7.1vw, 2.2rem);
     text-align: center;
-    line-height: 1.18;
+    line-height: 1.14;
   }
   .hero h1 .gradient-text {
     display: block;
-    margin-top: 0.15rem;
+    margin-top: 0.12rem;
   }
   .hero-subtitle {
-    font-size: 0.96rem;
-    margin-top: 0.85rem;
+    font-size: 0.88rem;
+    line-height: 1.48;
+    margin-top: 0.6rem;
   }
   .hero-actions {
-    margin-top: 1.35rem;
-    gap: 0.7rem;
+    margin-top: 1.05rem;
+    gap: 0.58rem;
     flex-direction: column;
     align-items: center;
     width: 100%;
-    max-width: 280px;
+    max-width: 238px;
     margin-inline: auto;
   }
   .hero-actions .btn {
     width: 100%;
     justify-content: center;
-    padding: 0.82rem 1.35rem;
-    font-size: 0.92rem;
+    padding: 0.72rem 1.2rem;
+    font-size: 0.88rem;
   }
   .hero-meta {
-    margin-top: 1.6rem;
-    padding-top: 1.2rem;
+    margin-top: 1.4rem;
+    padding-top: 1.1rem;
     gap: 1rem;
   }
   .badge {
-    font-size: 0.76rem;
-    margin-bottom: 0.95rem;
-    padding: 0.36rem 0.85rem;
+    font-size: 0.71rem;
+    margin-bottom: 0.65rem;
+    padding: 0.3rem 0.74rem;
   }
   .nav-links {
     position: fixed;
