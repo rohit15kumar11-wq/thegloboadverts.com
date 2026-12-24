@@ -124,18 +124,27 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=28" />
+  <link rel="stylesheet" href="styles.css?v=29" />
 </head>
 <body>
-  <!-- Cinematic 3s Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
+  <!-- Cinematic Animated 3D Office Greeter Intro Splash (auto-dismiss + instant Skip) -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="Welcome to THE GLOBO ADVERTS">
     <img src="intro-greeter.jpg" onerror="this.onerror=null;this.src='assets/intro-greeter.jpg';" alt="" class="intro-bg-blur" aria-hidden="true" />
     <div class="intro-bg-glow" aria-hidden="true"></div>
     <div class="intro-inner">
       <div class="intro-greeter-stage">
-        <div class="intro-hi-pill" aria-hidden="true">Hi! <span class="intro-wave-hand">👋</span> Welcome</div>
+        <div class="intro-hi-pill" aria-hidden="true">Namaste <span class="intro-wave-hand">🙏</span> Welcome</div>
         <div class="intro-greeter-frame">
-          <img src="intro-greeter.jpg" onerror="this.onerror=null;this.src='assets/intro-greeter.jpg';" alt="THE GLOBO ADVERTS Team Member Waving Hello" class="intro-greeter-img" />
+          <video
+            id="introGreeterVideo"
+            class="intro-greeter-video"
+            src="intro-greeter.mp4"
+            poster="intro-greeter.jpg"
+            autoplay
+            muted
+            playsinline
+            preload="auto"
+          ></video>
         </div>
       </div>
       <div class="intro-title">
@@ -144,16 +153,30 @@
       </div>
       <p class="intro-tagline">Ideas That Connect. Brands That Grow.</p>
       <div class="intro-progress">
-        <div class="intro-progress-bar"></div>
+        <div class="intro-progress-bar intro-progress-video"></div>
       </div>
     </div>
     <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');setTimeout(function(){s.remove();},400);}">Skip →</button>
   </div>
   <script>
-    setTimeout(function(){
+    (function(){
       var s=document.getElementById('introSplash');
-      if(s){s.classList.add('hide');}
-    },3050);
+      var v=document.getElementById('introGreeterVideo');
+      var closed=false;
+      function closeIntro(){
+        if(closed||!s) return;
+        closed=true;
+        s.classList.add('hide');
+        setTimeout(function(){ if(s&&s.parentNode) s.remove(); }, 650);
+      }
+      if(v){
+        v.addEventListener('ended', function(){ setTimeout(closeIntro, 250); });
+        var p=v.play();
+        if(p&&p.catch){ p.catch(function(){}); }
+      }
+      // Fallback auto-dismiss so intro never gets stuck
+      setTimeout(closeIntro, 6500);
+    })();
   </script>
 
   <!-- Ambient Background Glows -->
