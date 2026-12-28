@@ -3492,3 +3492,24 @@ body.br-lock {
   from { opacity: 0; transform: translateY(6px); }
   to { opacity: 1; transform: translateY(0); }
 }
+
+
+/* Hero Meta Contrast Fix + Clean Logo Backdrop */
+.hero-meta {
+  background: rgba(7, 8, 12, 0.48);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 14px;
+  padding: 0.85rem 1.25rem;
+  display: inline-flex;
+  width: fit-content;
+}
+.meta-item strong {
+  color: #ffffff;
+}
+.meta-item span {
+  color: rgba(255, 255, 255, 0.9);
+}
+.orbit-ring {
+  display: none !important;
+}
