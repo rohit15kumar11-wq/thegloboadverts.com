@@ -444,3 +444,107 @@ if (chatMicBtn) {
     });
   }
 }
+
+
+// =========================================================
+// Interactive 3D Pointer Tilt, ROI Estimator & Before/After
+// =========================================================
+(function () {
+  const prefersReduced =
+    window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const finePointer =
+    window.matchMedia && window.matchMedia('(pointer: fine)').matches;
+
+  if (!prefersReduced && finePointer) {
+    const tiltTargets = document.querySelectorAll('.tilt-3d, .service-card, .showcase-card');
+    tiltTargets.forEach((card) => {
+      card.addEventListener('mousemove', (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        const rx = (-y * 7).toFixed(2);
+        const ry = (x * 7).toFixed(2);
+        card.style.transform = `perspective(1000px) rotateX(${rx}deg) rotateY(${ry}deg) translateY(-4px)`;
+      });
+      card.addEventListener('mouseleave', () => {
+        card.style.transform = '';
+      });
+    });
+  }
+
+  // Interactive 2027 ROI Estimator
+  const estimator = document.getElementById('roiEstimator');
+  if (estimator) {
+    const state = { biz: 'local', goal: 'seo', budget: 35000 };
+    const budgetEl = document.getElementById('roiBudget');
+    const budgetDisplay = document.getElementById('roiBudgetDisplay');
+    const reachEl = document.getElementById('roiReach');
+    const leadsEl = document.getElementById('roiLeads');
+    const mixEl = document.getElementById('roiMix');
+    const waBtn = document.getElementById('roiWaBtn');
+
+    const bizLabels = {
+      local: 'Local Business / Clinic',
+      d2c: 'Startup / D2C Brand',
+      b2b: 'B2B / Real Estate',
+    };
+    const goalMix = {
+      seo: 'GBP + City SEO + Blogs',
+      social: 'Reels + Shorts + Carousels',
+      ads: 'Meta/Google Ads + Funnel',
+    };
+
+    function updateEstimator() {
+      const factor = state.budget / 25000;
+      const bizMult = state.biz === 'd2c' ? 1.35 : state.biz === 'b2b' ? 0.85 : 1.0;
+      const reachMin = Math.round(28 * factor * bizMult);
+      const reachMax = Math.round(58 * factor * bizMult);
+      const leadsMin = Math.max(15, Math.round(20 * factor * (state.goal === 'ads' ? 1.35 : 1.0)));
+      const leadsMax = Math.max(30, Math.round(45 * factor * (state.goal === 'ads' ? 1.4 : 1.05)));
+
+      if (budgetDisplay) budgetDisplay.textContent = `₹${state.budget.toLocaleString('en-IN')} / mo`;
+      if (reachEl) reachEl.textContent = `${reachMin}K – ${reachMax}K`;
+      if (leadsEl) leadsEl.textContent = `${leadsMin} – ${leadsMax}`;
+      if (mixEl) mixEl.textContent = goalMix[state.goal] || 'Full-Funnel Growth';
+
+      if (waBtn) {
+        const msg =
+          `Hi The Globo Adverts, I used your 2027 ROI Estimator:\n` +
+          `• Business: ${bizLabels[state.biz]}\n` +
+          `• Focus: ${goalMix[state.goal]}\n` +
+          `• Monthly Budget: ₹${state.budget.toLocaleString('en-IN')}\n` +
+          `Please share a custom growth roadmap!`;
+        waBtn.href = `https://wa.me/919310028162?text=${encodeURIComponent(msg)}`;
+      }
+    }
+
+    estimator.querySelectorAll('.roi-pills').forEach((groupEl) => {
+      const groupName = groupEl.getAttribute('data-group');
+      groupEl.querySelectorAll('.roi-pill').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          groupEl.querySelectorAll('.roi-pill').forEach((b) => b.classList.remove('active'));
+          btn.classList.add('active');
+          state[groupName] = btn.getAttribute('data-val');
+          updateEstimator();
+        });
+      });
+    });
+
+    if (budgetEl) {
+      budgetEl.addEventListener('input', () => {
+        state.budget = Number(budgetEl.value) || 35000;
+        updateEstimator();
+      });
+    }
+    updateEstimator();
+  }
+
+  // Interactive Before / After Comparison Slider
+  const baSlider = document.getElementById('baSlider');
+  const baRange = document.getElementById('baRange');
+  if (baSlider && baRange) {
+    baRange.addEventListener('input', () => {
+      baSlider.style.setProperty('--ba-pos', `${baRange.value}%`);
+    });
+  }
+})();

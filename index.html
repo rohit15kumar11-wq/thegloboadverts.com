@@ -133,7 +133,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=36" />
+  <link rel="stylesheet" href="styles.css?v=37" />
 </head>
 <body>
   <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
@@ -2135,6 +2135,111 @@
       </div>
     </section>
 
+    <!-- Interactive 3D Growth Estimator & Before/After Showcase -->
+    <section class="section" id="growth-studio">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-tag">Interactive 2027 Studio</span>
+          <h2>Estimate Your <span class="gradient-text">90-Day Brand Growth</span></h2>
+          <p>Choose your business stage, goal, and monthly growth focus to preview a realistic 90-day roadmap—plus compare the before &amp; after shift.</p>
+        </div>
+
+        <div class="growth-studio-grid">
+          <!-- Interactive ROI Estimator -->
+          <div class="roi-card tilt-3d reveal" id="roiEstimator">
+            <div class="roi-header">
+              <span class="roi-badge">Interactive ROI Planner</span>
+              <h3>Build Your 2027 Growth Mix</h3>
+            </div>
+
+            <div class="roi-group">
+              <label class="roi-label">1. Business Type</label>
+              <div class="roi-pills" data-group="biz">
+                <button type="button" class="roi-pill active" data-val="local">Local Business / Clinic</button>
+                <button type="button" class="roi-pill" data-val="d2c">Startup / D2C Brand</button>
+                <button type="button" class="roi-pill" data-val="b2b">B2B / Real Estate</button>
+              </div>
+            </div>
+
+            <div class="roi-group">
+              <label class="roi-label">2. Primary Focus</label>
+              <div class="roi-pills" data-group="goal">
+                <button type="button" class="roi-pill active" data-val="seo">Local SEO + Google Maps</button>
+                <button type="button" class="roi-pill" data-val="social">Reels + 10K Social Growth</button>
+                <button type="button" class="roi-pill" data-val="ads">Meta &amp; Google Lead Ads</button>
+              </div>
+            </div>
+
+            <div class="roi-group">
+              <div class="roi-slider-head">
+                <label class="roi-label" for="roiBudget">3. Monthly Growth Focus</label>
+                <strong class="roi-budget-val" id="roiBudgetDisplay">₹35,000 / mo</strong>
+              </div>
+              <input type="range" id="roiBudget" class="roi-range" min="15000" max="150000" step="5000" value="35000" aria-label="Monthly Growth Budget" />
+            </div>
+
+            <div class="roi-metrics">
+              <div class="roi-metric">
+                <small>Est. 90-Day Reach</small>
+                <strong id="roiReach">45K – 85K</strong>
+              </div>
+              <div class="roi-metric">
+                <small>Projected Enquiries / mo</small>
+                <strong id="roiLeads">30 – 65</strong>
+              </div>
+              <div class="roi-metric">
+                <small>Recommended Mix</small>
+                <strong id="roiMix">GBP + City SEO + Reels</strong>
+              </div>
+            </div>
+
+            <a href="https://wa.me/919310028162?text=Hi%20The%20Globo%20Adverts%2C%20I%20used%20your%202027%20ROI%20Estimator." target="_blank" rel="noopener noreferrer" class="btn btn-primary roi-wa-btn" id="roiWaBtn">
+              Send This Plan on WhatsApp →
+            </a>
+          </div>
+
+          <!-- Interactive Before / After Comparison Slider -->
+          <div class="ba-card tilt-3d reveal">
+            <div class="roi-header">
+              <span class="roi-badge">Drag to Compare</span>
+              <h3>Before vs. After <span class="gradient-text">THE GLOBO ADVERTS</span></h3>
+            </div>
+
+            <div class="ba-slider" id="baSlider" style="--ba-pos: 52%;">
+              <div class="ba-panel ba-after">
+                <span class="ba-tag ba-tag-after">After · 90-Day System</span>
+                <h4>Structured Growth Engine</h4>
+                <ul>
+                  <li>✓ Frosted-Glass 3D Brand Identity &amp; Reels</li>
+                  <li>✓ Top-3 Local SEO &amp; City Landing Pages</li>
+                  <li>✓ Fast Mobile Funnel + WhatsApp Tracking</li>
+                  <li>✓ Predictable Monthly Lead Pipeline</li>
+                </ul>
+              </div>
+
+              <div class="ba-panel ba-before">
+                <span class="ba-tag ba-tag-before">Before · Scattered Efforts</span>
+                <h4>Random Posting &amp; Zero Funnel</h4>
+                <ul>
+                  <li>✕ Inconsistent templates &amp; low-retention clips</li>
+                  <li>✕ Invisible on Google Maps &amp; local search</li>
+                  <li>✕ Slow website with no clear WhatsApp CTA</li>
+                  <li>✕ Boosted posts with zero ROI tracking</li>
+                </ul>
+              </div>
+
+              <div class="ba-divider" aria-hidden="true">
+                <span class="ba-handle">⇄</span>
+              </div>
+
+              <input type="range" id="baRange" class="ba-range" min="5" max="95" value="52" aria-label="Before and after comparison slider" />
+            </div>
+            <p class="ba-caption">Slide left or right to compare an unoptimized brand presence with our integrated 2027 growth system.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Contact Section -->
     <section class="section" id="contact">
       <div class="container contact-grid">
@@ -2340,7 +2445,7 @@
     })();
   </script>
 
-  <script src="script.js?v=21"></script>
+  <script src="script.js?v=22"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">
