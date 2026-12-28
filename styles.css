@@ -1524,6 +1524,8 @@ a.contact-item:hover {
 
 /* Footer */
 .footer {
+  position: relative;
+  z-index: 2;
   border-top: 1px solid rgba(255, 255, 255, 0.1);
   padding: 2.8rem 0 5.6rem;
   background: rgba(6, 7, 11, 0.95);
