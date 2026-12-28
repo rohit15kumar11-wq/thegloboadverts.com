@@ -3302,9 +3302,6 @@ body.br-lock {
   display: inline-flex;
   align-items: center;
   gap: 0.32rem;
-  color: #fde68a;
-  border: 1px solid rgba(253, 230, 138, 0.28);
-  background: rgba(245, 158, 11, 0.1);
 }
 
 .nav-links a:not(.nav-cta).nav-active {

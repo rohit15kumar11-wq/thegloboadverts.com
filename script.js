@@ -635,10 +635,14 @@ if (chatMicBtn) {
     });
   }
 
+  let clickLockUntil = 0;
   navAnchors.forEach((a) => {
     a.addEventListener('click', () => {
       const id = a.getAttribute('href').slice(1);
-      if (id) setActive(id);
+      if (id) {
+        clickLockUntil = Date.now() + 750;
+        setActive(id);
+      }
     });
   });
 
@@ -647,10 +651,15 @@ if (chatMicBtn) {
     if (ticking) return;
     ticking = true;
     window.requestAnimationFrame(() => {
-      const scrollPos = window.scrollY + 140;
+      if (Date.now() < clickLockUntil) {
+        ticking = false;
+        return;
+      }
+      const marker = window.innerHeight * 0.32;
       let current = sections[0] ? sections[0].id : 'home';
       for (const s of sections) {
-        if (s.el.offsetTop <= scrollPos) {
+        const rect = s.el.getBoundingClientRect();
+        if (rect.top <= marker) {
           current = s.id;
         }
       }
