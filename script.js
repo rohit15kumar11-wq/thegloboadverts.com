@@ -600,12 +600,20 @@ if (chatMicBtn) {
     updateEstimator();
   }
 
-  // Interactive Before / After Comparison Slider
-  const baSlider = document.getElementById('baSlider');
-  const baRange = document.getElementById('baRange');
-  if (baSlider && baRange) {
-    baRange.addEventListener('input', () => {
-      baSlider.style.setProperty('--ba-pos', `${baRange.value}%`);
+  // Interactive Before / After 3D Toggle Comparison
+  const baStage = document.getElementById('baStage');
+  const baTabs = document.querySelectorAll('#baCompareCard .ba-tab');
+  if (baStage && baTabs.length) {
+    baTabs.forEach((tab) => {
+      tab.addEventListener('click', () => {
+        const mode = tab.getAttribute('data-mode');
+        baStage.setAttribute('data-mode', mode);
+        baTabs.forEach((t) => {
+          const active = t === tab;
+          t.classList.toggle('active', active);
+          t.setAttribute('aria-selected', String(active));
+        });
+      });
     });
   }
 })();

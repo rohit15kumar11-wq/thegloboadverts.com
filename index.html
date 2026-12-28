@@ -133,7 +133,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=41" />
+  <link rel="stylesheet" href="styles.css?v=42" />
 </head>
 <body>
   <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
@@ -2210,15 +2210,20 @@
             </a>
           </div>
 
-          <!-- Interactive Before / After Comparison Slider -->
-          <div class="ba-card tilt-3d reveal">
+          <!-- Interactive Before / After 3D Toggle Comparison -->
+          <div class="ba-card tilt-3d reveal" id="baCompareCard">
             <div class="roi-header">
-              <span class="roi-badge">Drag to Compare</span>
+              <span class="roi-badge">Interactive Comparison</span>
               <h3>Before vs. After <span class="gradient-text">THE GLOBO ADVERTS</span></h3>
             </div>
 
-            <div class="ba-slider" id="baSlider" style="--ba-pos: 52%;">
-              <div class="ba-panel ba-after">
+            <div class="ba-toggle-bar" role="tablist" aria-label="Before and After comparison">
+              <button type="button" class="ba-tab" data-mode="before" role="tab" aria-selected="false">Before · Scattered</button>
+              <button type="button" class="ba-tab active" data-mode="after" role="tab" aria-selected="true">After · 90-Day System</button>
+            </div>
+
+            <div class="ba-stage" id="baStage" data-mode="after">
+              <div class="ba-view ba-view-after">
                 <span class="ba-tag ba-tag-after">After · 90-Day System</span>
                 <h4>Structured Growth Engine</h4>
                 <ul>
@@ -2227,9 +2232,13 @@
                   <li>✓ Fast Mobile Funnel + WhatsApp Tracking</li>
                   <li>✓ Predictable Monthly Lead Pipeline</li>
                 </ul>
+                <div class="ba-bars">
+                  <div class="ba-bar-row"><span>Local Search Visibility</span><div class="ba-track"><i style="width:92%"></i></div><strong>92%</strong></div>
+                  <div class="ba-bar-row"><span>Qualified Leads</span><div class="ba-track"><i style="width:88%"></i></div><strong>3.4×</strong></div>
+                </div>
               </div>
 
-              <div class="ba-panel ba-before">
+              <div class="ba-view ba-view-before">
                 <span class="ba-tag ba-tag-before">Before · Scattered Efforts</span>
                 <h4>Random Posting &amp; Zero Funnel</h4>
                 <ul>
@@ -2238,15 +2247,13 @@
                   <li>✕ Slow website with no clear WhatsApp CTA</li>
                   <li>✕ Boosted posts with zero ROI tracking</li>
                 </ul>
+                <div class="ba-bars">
+                  <div class="ba-bar-row"><span>Local Search Visibility</span><div class="ba-track ba-track-low"><i style="width:22%"></i></div><strong>22%</strong></div>
+                  <div class="ba-bar-row"><span>Qualified Leads</span><div class="ba-track ba-track-low"><i style="width:18%"></i></div><strong>1.0×</strong></div>
+                </div>
               </div>
-
-              <div class="ba-divider" aria-hidden="true">
-                <span class="ba-handle">⇄</span>
-              </div>
-
-              <input type="range" id="baRange" class="ba-range" min="2" max="98" value="52" aria-label="Before and after comparison slider" />
             </div>
-            <p class="ba-caption">Slide left or right to compare an unoptimized brand presence with our integrated 2027 growth system.</p>
+            <p class="ba-caption">Tap <strong>Before</strong> or <strong>After</strong> above to compare an unoptimized brand presence with our integrated 2027 growth system.</p>
           </div>
         </div>
       </div>
@@ -2457,7 +2464,7 @@
     })();
   </script>
 
-  <script src="script.js?v=26"></script>
+  <script src="script.js?v=27"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">

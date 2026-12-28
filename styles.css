@@ -3371,3 +3371,122 @@ body.br-lock {
   outline: none;
   text-align: right;
 }
+
+
+/* Interactive 3D Before / After Toggle Card (Zero Text Overlap) */
+.ba-toggle-bar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  padding: 0.35rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.04);
+  border: 1px solid var(--border-subtle);
+  margin-bottom: 1rem;
+}
+
+.ba-tab {
+  border: none;
+  background: transparent;
+  color: var(--text-muted);
+  font-size: 0.84rem;
+  font-weight: 700;
+  padding: 0.52rem 0.8rem;
+  border-radius: 999px;
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.ba-tab.active[data-mode="after"] {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.28), rgba(245, 158, 11, 0.22));
+  color: #6ee7b7;
+  box-shadow: 0 4px 14px rgba(16, 185, 129, 0.2);
+}
+
+.ba-tab.active[data-mode="before"] {
+  background: linear-gradient(135deg, rgba(239, 68, 68, 0.25), rgba(245, 158, 11, 0.14));
+  color: #fca5a5;
+  box-shadow: 0 4px 14px rgba(239, 68, 68, 0.2);
+}
+
+.ba-stage {
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  overflow: hidden;
+  transition: transform 0.35s ease;
+}
+
+.ba-view {
+  padding: 1.45rem 1.5rem;
+  display: none;
+  animation: baFadeIn 0.28s ease;
+}
+
+.ba-stage[data-mode="after"] .ba-view-after {
+  display: block;
+  background: linear-gradient(135deg, #0c1f1a 0%, #0f1118 100%);
+}
+
+.ba-stage[data-mode="before"] .ba-view-before {
+  display: block;
+  background: linear-gradient(135deg, #241016 0%, #0f1118 100%);
+}
+
+.ba-view h4 {
+  font-size: 1.15rem;
+  margin: 0.65rem 0 0.75rem;
+  color: #ffffff;
+}
+
+.ba-view ul {
+  list-style: none;
+  display: grid;
+  gap: 0.55rem;
+  font-size: 0.92rem;
+  color: var(--text-muted);
+  margin-bottom: 1.15rem;
+}
+
+.ba-bars {
+  display: grid;
+  gap: 0.6rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.ba-bar-row {
+  display: grid;
+  grid-template-columns: 145px 1fr 40px;
+  align-items: center;
+  gap: 0.6rem;
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.ba-bar-row strong {
+  text-align: right;
+  color: #fde68a;
+}
+
+.ba-track {
+  height: 7px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+.ba-track i {
+  display: block;
+  height: 100%;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #10b981, #fde68a);
+}
+
+.ba-track-low i {
+  background: linear-gradient(90deg, #ef4444, #f59e0b);
+}
+
+@keyframes baFadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
