@@ -228,6 +228,7 @@
   <!-- Sunrise-to-Sunset Scroll Progress & Dynamic Sky Horizon -->
   <div class="sunset-scroll-progress" id="sunsetScrollBar" aria-hidden="true"></div>
   <div class="sunset-scroll-horizon" id="sunsetHorizon" aria-hidden="true"></div>
+  <canvas id="bgParticleCanvas" aria-hidden="true" style="position:fixed;inset:0;width:100%;height:100%;z-index:1;pointer-events:none;opacity:0.65;"></canvas>
   <script>
     (function(){
       var bar=document.getElementById('sunsetScrollBar');
@@ -251,6 +252,55 @@
         }
       }, { passive: true });
       updateSunset();
+
+      // Persistent 60fps Gold & Emerald Constellation Particles across entire website
+      var bc=document.getElementById('bgParticleCanvas');
+      if(bc&&bc.getContext){
+        var bctx=bc.getContext('2d');
+        var bw=bc.width=window.innerWidth, bh=bc.height=window.innerHeight;
+        window.addEventListener('resize', function(){
+          bw=bc.width=window.innerWidth;
+          bh=bc.height=window.innerHeight;
+        });
+        var bpts=[];
+        var count=bw<768?26:44;
+        for(var i=0;i<count;i++){
+          bpts.push({
+            x:Math.random()*bw, y:Math.random()*bh,
+            vx:(Math.random()-0.5)*0.45, vy:(Math.random()-0.5)*0.45,
+            r:1.2+Math.random()*1.8, gold:i%3!==0
+          });
+        }
+        function tickParticles(){
+          bctx.clearRect(0,0,bw,bh);
+          for(var i=0;i<bpts.length;i++){
+            var p=bpts[i];
+            p.x+=p.vx; p.y+=p.vy;
+            if(p.x<0||p.x>bw) p.vx*=-1;
+            if(p.y<0||p.y>bh) p.vy*=-1;
+            bctx.beginPath();
+            bctx.arc(p.x,p.y,p.r,0,Math.PI*2);
+            bctx.fillStyle=p.gold?'rgba(212,175,55,0.55)':'rgba(0,201,141,0.5)';
+            bctx.fill();
+          }
+          bctx.lineWidth=0.6;
+          for(var a=0;a<bpts.length;a++){
+            for(var b=a+1;b<bpts.length;b++){
+              var dx=bpts[a].x-bpts[b].x, dy=bpts[a].y-bpts[b].y;
+              var d=Math.sqrt(dx*dx+dy*dy);
+              if(d<130){
+                bctx.strokeStyle=bpts[a].gold?'rgba(212,175,55,'+(0.16*(1-d/130))+')':'rgba(0,201,141,'+(0.14*(1-d/130))+')';
+                bctx.beginPath();
+                bctx.moveTo(bpts[a].x,bpts[a].y);
+                bctx.lineTo(bpts[b].x,bpts[b].y);
+                bctx.stroke();
+              }
+            }
+          }
+          requestAnimationFrame(tickParticles);
+        }
+        requestAnimationFrame(tickParticles);
+      }
     })();
   </script>
 
