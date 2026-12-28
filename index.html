@@ -133,7 +133,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=46" />
+  <link rel="stylesheet" href="styles.css?v=47" />
 </head>
 <body>
   <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
@@ -178,40 +178,36 @@
       if(c&&c.getContext){
         var ctx=c.getContext('2d'), w=c.width=window.innerWidth, h=c.height=window.innerHeight;
         var pts=[];
-        for(var i=0;i<52;i++){
-          var a=Math.random()*Math.PI*2, r=120+Math.random()*Math.max(w,h)*0.42;
+        for(var i=0;i<56;i++){
           pts.push({
-            x:w/2+Math.cos(a)*r, y:h/2+Math.sin(a)*r,
-            vx:(Math.random()-0.5)*0.6, vy:(Math.random()-0.5)*0.6,
-            a:a, r:r, tr:56+Math.random()*64, sz:1.2+Math.random()*2, gold:i%3!==0
+            x:Math.random()*w, y:Math.random()*h,
+            vx:(Math.random()-0.5)*0.45, vy:(Math.random()-0.5)*0.45,
+            sz:1.1+Math.random()*1.8, gold:i%3!==0
           });
         }
         var t0=performance.now();
         function draw(now){
           if(!s||s.classList.contains('hide')) return;
           var dt=now-t0;
-          var p=Math.min(1,dt/1600);
-          var ease=1-Math.pow(1-p,3);
           ctx.clearRect(0,0,w,h);
           var coords=[];
           for(var j=0;j<pts.length;j++){
             var pt=pts[j];
-            var curR=pt.r+(pt.tr-pt.r)*ease;
-            var curA=pt.a+ease*0.65;
-            var cx=w/2+Math.cos(curA)*curR, cy=h/2+Math.sin(curA)*curR;
-            coords.push({x:cx,y:cy,gold:pt.gold});
+            pt.x=(pt.x+pt.vx+w)%w;
+            pt.y=(pt.y+pt.vy+h)%h;
+            coords.push({x:pt.x,y:pt.y,gold:pt.gold});
             ctx.beginPath();
-            ctx.arc(cx,cy,pt.sz,0,Math.PI*2);
-            ctx.fillStyle=pt.gold?'rgba(212,175,55,0.82)':'rgba(0,201,141,0.75)';
+            ctx.arc(pt.x,pt.y,pt.sz,0,Math.PI*2);
+            ctx.fillStyle=pt.gold?'rgba(212,175,55,0.68)':'rgba(0,201,141,0.62)';
             ctx.fill();
           }
-          ctx.lineWidth=0.7;
+          ctx.lineWidth=0.65;
           for(var m=0;m<coords.length;m++){
             for(var n=m+1;n<coords.length;n++){
               var dx=coords[m].x-coords[n].x, dy=coords[m].y-coords[n].y;
               var dist=Math.sqrt(dx*dx+dy*dy);
-              if(dist<115){
-                ctx.strokeStyle='rgba(212,175,55,'+(0.22*(1-dist/115))+')';
+              if(dist<135){
+                ctx.strokeStyle='rgba(212,175,55,'+(0.16*(1-dist/135))+')';
                 ctx.beginPath();
                 ctx.moveTo(coords[m].x,coords[m].y);
                 ctx.lineTo(coords[n].x,coords[n].y);
