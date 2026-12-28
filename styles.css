@@ -91,48 +91,94 @@ a {
   pointer-events: none;
 }
 
-.intro-greeter-stage {
+.intro-logo-stage {
   position: relative;
   display: grid;
   place-items: center;
-  margin-bottom: 1.25rem;
+  margin-bottom: 1.5rem;
 }
 
-.intro-greeter-frame {
-  position: relative;
-  width: min(74vw, 310px);
+.intro-logo-ring {
+  position: absolute;
+  width: min(56vw, 220px);
   aspect-ratio: 1 / 1;
-  border-radius: 28px;
+  border-radius: 50%;
+  background: conic-gradient(from 0deg, #d4af37, #00c98d, #f59e0b, #d4af37);
+  filter: blur(18px);
+  opacity: 0.55;
+  animation: introLogoSpin 5s linear infinite;
+}
+
+.intro-logo-frame {
+  position: relative;
+  width: min(46vw, 176px);
+  aspect-ratio: 1 / 1;
+  border-radius: 32px;
   padding: 4px;
-  background: linear-gradient(135deg, rgba(255, 255, 255, 0.85), rgba(56, 189, 248, 0.7), rgba(245, 158, 11, 0.85));
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(0, 201, 141, 0.75), rgba(232, 207, 138, 0.95));
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.65),
-    0 0 42px rgba(56, 189, 248, 0.25),
-    0 0 60px rgba(245, 158, 11, 0.18);
-  animation: introPop 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 24px 60px rgba(0, 0, 0, 0.7),
+    0 0 42px rgba(212, 175, 55, 0.28),
+    0 0 60px rgba(0, 201, 141, 0.16);
+  animation: introPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: hidden;
 }
 
-.intro-greeter-video {
+.intro-logo-img {
   width: 100%;
   height: 100%;
-  border-radius: 24px;
+  border-radius: 28px;
   object-fit: cover;
-  object-position: center 22%;
   display: block;
+  animation: introGreeterZoom 2.4s ease-out forwards;
 }
-.intro-greeter-img {
-  animation: introGreeterZoom 3.4s ease-out forwards;
-}
-.intro-progress-video {
+
+.intro-progress-logo {
   animation: none !important;
   width: 0%;
-  transition: width 0.15s linear;
+  transition: width 2.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes introLogoSpin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
 }
 
 @keyframes introGreeterZoom {
   from { transform: scale(1.08); }
   to { transform: scale(1); }
+}
+
+/* Sunset Scroll Top Progress Bar & Dynamic Horizon Ambient Glow */
+.sunset-scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 10000;
+  transform-origin: left center;
+  transform: scaleX(0);
+  background: linear-gradient(90deg, #fde68a 0%, #f59e0b 28%, #fb7185 62%, #d4af37 100%);
+  box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+  pointer-events: none;
+}
+
+.sunset-scroll-horizon {
+  --sunset-p: 0;
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  background:
+    radial-gradient(
+      ellipse 85% 42% at 50% calc(12% + var(--sunset-p) * 82%),
+      rgba(245, 158, 11, 0.16) 0%,
+      rgba(251, 113, 133, 0.10) 42%,
+      rgba(212, 175, 55, 0.05) 68%,
+      transparent 100%
+    );
+  transition: opacity 0.25s ease-out;
 }
 
 .intro-hi-pill {
