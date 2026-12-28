@@ -124,64 +124,104 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="preload" as="video" href="assets/Globo_Adverts_Logo_Intro_16x9.mp4" type="video/mp4" />
   <link rel="stylesheet" href="styles.css?v=36" />
 </head>
 <body>
-  <!-- Fullscreen Brand Logo Intro Video Splash (auto-dismiss on end + instant Skip) -->
+  <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="Welcome to THE GLOBO ADVERTS" style="background:#06070b;">
-    <video
-      id="introLogoVideo"
-      src="assets/Globo_Adverts_Logo_Intro_16x9.mp4"
-      autoplay
-      muted
-      playsinline
-      preload="auto"
-      style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;background:#06070b;"
-    ></video>
-    <div class="intro-progress" style="position:absolute;bottom:20px;left:50%;transform:translateX(-50%);z-index:3;">
-      <div class="intro-progress-bar intro-progress-video" id="introProgressBar"></div>
+    <canvas id="introMotionCanvas" aria-hidden="true" style="position:absolute;inset:0;width:100%;height:100%;pointer-events:none;"></canvas>
+    <div class="intro-inner" style="position:relative;z-index:2;text-align:center;padding:1.25rem;">
+      <div style="position:relative;width:104px;height:104px;margin:0 auto 1.1rem;display:grid;place-items:center;">
+        <svg viewBox="0 0 110 110" aria-hidden="true" style="position:absolute;inset:-4px;width:112px;height:112px;transform:rotate(-90deg);">
+          <circle cx="55" cy="55" r="50" fill="none" stroke="rgba(212,175,55,0.22)" stroke-width="1.5"/>
+          <circle cx="55" cy="55" r="50" fill="none" stroke="url(#mgRingGrad)" stroke-width="2.5" stroke-linecap="round" stroke-dasharray="314" stroke-dashoffset="314" style="animation:mgRingDraw 1.35s cubic-bezier(0.16,1,0.3,1) 0.1s forwards;"/>
+          <defs>
+            <linearGradient id="mgRingGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#fde68a"/>
+              <stop offset="50%" stop-color="#d4af37"/>
+              <stop offset="100%" stop-color="#00c98d"/>
+            </linearGradient>
+          </defs>
+        </svg>
+        <div style="position:absolute;inset:-14px;border-radius:50%;background:radial-gradient(circle,rgba(212,175,55,0.35) 0%,rgba(0,201,141,0.16) 50%,transparent 75%);filter:blur(10px);animation:mgPulse 2.5s ease-out forwards;"></div>
+        <img src="logo.jpg" onerror="this.onerror=null;this.src='assets/logo.jpg';" alt="THE GLOBO ADVERTS" style="width:92px;height:92px;border-radius:50%;object-fit:cover;border:1.5px solid rgba(212,175,55,0.75);box-shadow:0 0 28px rgba(212,175,55,0.35);animation:mgLogoIn 0.9s cubic-bezier(0.16,1,0.3,1) both;" />
+      </div>
+      <div style="font-family:var(--font-display);font-size:clamp(1.45rem,3.6vw,2.2rem);font-weight:800;letter-spacing:0.08em;animation:mgTitleIn 0.95s cubic-bezier(0.16,1,0.3,1) 0.2s both;">
+        <span style="color:#ffffff;">THE GLOBO </span><span class="gradient-text">ADVERTS</span>
+      </div>
+      <div style="width:0;height:2px;margin:0.7rem auto;background:linear-gradient(90deg,transparent,#d4af37,#00c98d,transparent);animation:mgLineDraw 1s cubic-bezier(0.16,1,0.3,1) 0.4s forwards;"></div>
+      <p style="color:#e8cf8a;font-size:clamp(0.88rem,1.7vw,1.05rem);font-weight:500;letter-spacing:0.04em;margin:0;animation:mgTagIn 0.8s ease-out 0.55s both;">Ideas That Connect. Brands That Grow.</p>
     </div>
-    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');setTimeout(function(){s.remove();},350);}">Skip →</button>
+    <button type="button" class="intro-skip" id="introSkip" aria-label="Skip intro" onclick="var s=document.getElementById('introSplash');if(s){s.classList.add('hide');setTimeout(function(){s.remove();},300);}">Skip →</button>
   </div>
+  <style>
+    @keyframes mgLogoIn { 0%{opacity:0;transform:scale(0.5);filter:blur(10px);} 100%{opacity:1;transform:scale(1);filter:blur(0);} }
+    @keyframes mgRingDraw { to{stroke-dashoffset:0;} }
+    @keyframes mgPulse { 0%{opacity:0;transform:scale(0.55);} 45%{opacity:1;transform:scale(1.12);} 100%{opacity:0.75;transform:scale(1);} }
+    @keyframes mgTitleIn { 0%{opacity:0;letter-spacing:0.3em;filter:blur(8px);transform:translateY(12px);} 100%{opacity:1;letter-spacing:0.08em;filter:blur(0);transform:translateY(0);} }
+    @keyframes mgLineDraw { 0%{width:0;opacity:0;} 100%{width:min(66vw,240px);opacity:1;} }
+    @keyframes mgTagIn { 0%{opacity:0;transform:translateY(8px);filter:blur(5px);} 100%{opacity:1;transform:translateY(0);filter:blur(0);} }
+  </style>
   <script>
     (function(){
       var s=document.getElementById('introSplash');
-      var v=document.getElementById('introLogoVideo');
-      var bar=document.getElementById('introProgressBar');
+      var c=document.getElementById('introMotionCanvas');
+      if(c&&c.getContext){
+        var ctx=c.getContext('2d'), w=c.width=window.innerWidth, h=c.height=window.innerHeight;
+        var pts=[];
+        for(var i=0;i<52;i++){
+          var a=Math.random()*Math.PI*2, r=120+Math.random()*Math.max(w,h)*0.42;
+          pts.push({
+            x:w/2+Math.cos(a)*r, y:h/2+Math.sin(a)*r,
+            vx:(Math.random()-0.5)*0.6, vy:(Math.random()-0.5)*0.6,
+            a:a, r:r, tr:56+Math.random()*64, sz:1.2+Math.random()*2, gold:i%3!==0
+          });
+        }
+        var t0=performance.now();
+        function draw(now){
+          if(!s||s.classList.contains('hide')) return;
+          var dt=now-t0;
+          var p=Math.min(1,dt/1600);
+          var ease=1-Math.pow(1-p,3);
+          ctx.clearRect(0,0,w,h);
+          var coords=[];
+          for(var j=0;j<pts.length;j++){
+            var pt=pts[j];
+            var curR=pt.r+(pt.tr-pt.r)*ease;
+            var curA=pt.a+ease*0.65;
+            var cx=w/2+Math.cos(curA)*curR, cy=h/2+Math.sin(curA)*curR;
+            coords.push({x:cx,y:cy,gold:pt.gold});
+            ctx.beginPath();
+            ctx.arc(cx,cy,pt.sz,0,Math.PI*2);
+            ctx.fillStyle=pt.gold?'rgba(212,175,55,0.82)':'rgba(0,201,141,0.75)';
+            ctx.fill();
+          }
+          ctx.lineWidth=0.7;
+          for(var m=0;m<coords.length;m++){
+            for(var n=m+1;n<coords.length;n++){
+              var dx=coords[m].x-coords[n].x, dy=coords[m].y-coords[n].y;
+              var dist=Math.sqrt(dx*dx+dy*dy);
+              if(dist<115){
+                ctx.strokeStyle='rgba(212,175,55,'+(0.22*(1-dist/115))+')';
+                ctx.beginPath();
+                ctx.moveTo(coords[m].x,coords[m].y);
+                ctx.lineTo(coords[n].x,coords[n].y);
+                ctx.stroke();
+              }
+            }
+          }
+          if(dt<2550) requestAnimationFrame(draw);
+        }
+        requestAnimationFrame(draw);
+      }
       var closed=false;
-      var fallbackTimer=null;
       function closeIntro(){
         if(closed||!s) return;
         closed=true;
-        clearTimeout(fallbackTimer);
         s.classList.add('hide');
-        setTimeout(function(){ if(s&&s.parentNode) s.remove(); }, 550);
+        setTimeout(function(){ if(s&&s.parentNode) s.remove(); }, 500);
       }
-      function armFallback(ms){
-        clearTimeout(fallbackTimer);
-        fallbackTimer=setTimeout(closeIntro, ms);
-      }
-      if(v){
-        v.addEventListener('loadedmetadata', function(){
-          if(v.duration && isFinite(v.duration)){
-            armFallback(Math.ceil((v.duration + 2.5) * 1000));
-          }
-        });
-        v.addEventListener('timeupdate', function(){
-          if(bar && v.duration && isFinite(v.duration)){
-            bar.style.width = Math.min(100, (v.currentTime / v.duration) * 100) + '%';
-          }
-        });
-        v.addEventListener('ended', function(){
-          if(bar) bar.style.width = '100%';
-          setTimeout(closeIntro, 250);
-        });
-        v.addEventListener('error', function(){ armFallback(1500); });
-        var p=v.play();
-        if(p&&p.catch){ p.catch(function(){ armFallback(3000); }); }
-      }
-      armFallback(12000);
+      setTimeout(closeIntro, 2500);
     })();
   </script>
 
