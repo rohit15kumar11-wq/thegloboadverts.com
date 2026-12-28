@@ -133,7 +133,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=48" />
+  <link rel="stylesheet" href="styles.css?v=49" />
 </head>
 <body>
   <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
@@ -2154,24 +2154,28 @@
 
             <div class="roi-group">
               <label class="roi-label" for="roiBizCustom">1. Business Type</label>
-              <div class="roi-pills" data-group="biz">
-                <button type="button" class="roi-pill active" data-val="local">Local Business / Clinic</button>
-                <button type="button" class="roi-pill" data-val="d2c">Startup / D2C Brand</button>
-                <button type="button" class="roi-pill" data-val="b2b">B2B / Real Estate</button>
-                <button type="button" class="roi-pill" data-val="custom">Other / Custom</button>
-              </div>
-              <input type="text" id="roiBizCustom" class="roi-custom-input" placeholder="Or type your business (e.g. Salon, Coaching, SaaS, Cafe)..." aria-label="Custom business type" />
+              <input type="text" id="roiBizCustom" list="roiBizOptions" class="roi-custom-input roi-combo-input" placeholder="Select or type your business (e.g. Clinic, D2C, Salon, Real Estate)..." aria-label="Business Type" />
+              <datalist id="roiBizOptions">
+                <option value="Local Business / Clinic"></option>
+                <option value="Startup / D2C Brand"></option>
+                <option value="B2B / Real Estate"></option>
+                <option value="Salon / Wellness Studio"></option>
+                <option value="Coaching / Education"></option>
+                <option value="Cafe / Hospitality"></option>
+              </datalist>
             </div>
 
             <div class="roi-group">
               <label class="roi-label" for="roiGoalCustom">2. Primary Focus</label>
-              <div class="roi-pills" data-group="goal">
-                <button type="button" class="roi-pill active" data-val="seo">Local SEO + Google Maps</button>
-                <button type="button" class="roi-pill" data-val="social">Reels + 10K Social Growth</button>
-                <button type="button" class="roi-pill" data-val="ads">Meta &amp; Google Lead Ads</button>
-                <button type="button" class="roi-pill" data-val="custom">Other / Custom Goal</button>
-              </div>
-              <input type="text" id="roiGoalCustom" class="roi-custom-input" placeholder="Or type your goal (e.g. Website, Branding, YouTube)..." aria-label="Custom primary focus" />
+              <input type="text" id="roiGoalCustom" list="roiGoalOptions" class="roi-custom-input roi-combo-input" placeholder="Select or type your goal (e.g. Local SEO, Reels, Meta Ads, Website)..." aria-label="Primary Focus" />
+              <datalist id="roiGoalOptions">
+                <option value="Local SEO + Google Maps"></option>
+                <option value="Reels + 10K Social Growth"></option>
+                <option value="Meta &amp; Google Lead Ads"></option>
+                <option value="Website Design &amp; Funnel"></option>
+                <option value="Branding &amp; 3D Motion"></option>
+                <option value="Full Digital Package"></option>
+              </datalist>
             </div>
 
             <div class="roi-group">
@@ -2460,7 +2464,7 @@
     })();
   </script>
 
-  <script src="script.js?v=27"></script>
+  <script src="script.js?v=28"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">

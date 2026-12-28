@@ -472,10 +472,10 @@ if (chatMicBtn) {
     });
   }
 
-  // Interactive 2027 ROI Estimator
+  // Interactive 2027 ROI Estimator (Simplified Combo Boxes)
   const estimator = document.getElementById('roiEstimator');
   if (estimator) {
-    const state = { biz: 'local', goal: 'seo', budget: 35000, bizCustom: '', goalCustom: '' };
+    const state = { budget: 35000, bizCustom: '', goalCustom: '' };
     const budgetEl = document.getElementById('roiBudget');
     const budgetNumEl = document.getElementById('roiBudgetCustom');
     const bizCustomEl = document.getElementById('roiBizCustom');
@@ -485,42 +485,21 @@ if (chatMicBtn) {
     const mixEl = document.getElementById('roiMix');
     const waBtn = document.getElementById('roiWaBtn');
 
-    const bizLabels = {
-      local: 'Local Business / Clinic',
-      d2c: 'Startup / D2C Brand',
-      b2b: 'B2B / Real Estate',
-      custom: 'Custom Business',
-    };
-    const goalMix = {
-      seo: 'GBP + City SEO + Blogs',
-      social: 'Reels + Shorts + Carousels',
-      ads: 'Meta/Google Ads + Funnel',
-      custom: 'Custom Growth Strategy',
-    };
-
-    function setGroupPill(groupName, val) {
-      const groupEl = estimator.querySelector(`.roi-pills[data-group="${groupName}"]`);
-      if (!groupEl) return;
-      groupEl.querySelectorAll('.roi-pill').forEach((b) => {
-        b.classList.toggle('active', b.getAttribute('data-val') === val);
-      });
-    }
-
     function updateEstimator() {
       const safeBudget = Math.max(5000, Number(state.budget) || 35000);
       const factor = safeBudget / 25000;
-      const bizMult = state.biz === 'd2c' ? 1.35 : state.biz === 'b2b' ? 0.85 : 1.0;
+      const bizLow = state.bizCustom.toLowerCase();
+      const goalLow = state.goalCustom.toLowerCase();
+      const bizMult = /d2c|startup|ecom/.test(bizLow) ? 1.35 : /b2b|real/.test(bizLow) ? 0.85 : 1.0;
+      const goalMult = /ad|lead|ppc/.test(goalLow) ? 1.35 : 1.0;
+
       const reachMin = Math.round(28 * factor * bizMult);
       const reachMax = Math.round(58 * factor * bizMult);
-      const leadsMin = Math.max(12, Math.round(20 * factor * (state.goal === 'ads' ? 1.35 : 1.0)));
-      const leadsMax = Math.max(25, Math.round(45 * factor * (state.goal === 'ads' ? 1.4 : 1.05)));
+      const leadsMin = Math.max(12, Math.round(20 * factor * goalMult));
+      const leadsMax = Math.max(25, Math.round(45 * factor * goalMult));
 
-      const activeBizText = state.bizCustom.trim()
-        ? state.bizCustom.trim()
-        : bizLabels[state.biz] || 'Local Business';
-      const activeGoalText = state.goalCustom.trim()
-        ? state.goalCustom.trim()
-        : goalMix[state.goal] || 'Full-Funnel Growth';
+      const activeBizText = state.bizCustom.trim() || 'Local Business / Clinic';
+      const activeGoalText = state.goalCustom.trim() || 'GBP + City SEO + Blogs';
 
       if (reachEl) reachEl.textContent = `${reachMin}K – ${reachMax}K`;
       if (leadsEl) leadsEl.textContent = `${leadsMin} – ${leadsMax}`;
@@ -537,32 +516,9 @@ if (chatMicBtn) {
       }
     }
 
-    estimator.querySelectorAll('.roi-pills').forEach((groupEl) => {
-      const groupName = groupEl.getAttribute('data-group');
-      groupEl.querySelectorAll('.roi-pill').forEach((btn) => {
-        btn.addEventListener('click', () => {
-          const val = btn.getAttribute('data-val');
-          setGroupPill(groupName, val);
-          state[groupName] = val;
-          if (val !== 'custom') {
-            if (groupName === 'biz' && bizCustomEl) { bizCustomEl.value = ''; state.bizCustom = ''; }
-            if (groupName === 'goal' && goalCustomEl) { goalCustomEl.value = ''; state.goalCustom = ''; }
-          } else {
-            if (groupName === 'biz' && bizCustomEl) bizCustomEl.focus();
-            if (groupName === 'goal' && goalCustomEl) goalCustomEl.focus();
-          }
-          updateEstimator();
-        });
-      });
-    });
-
     if (bizCustomEl) {
       bizCustomEl.addEventListener('input', () => {
         state.bizCustom = bizCustomEl.value;
-        if (bizCustomEl.value.trim()) {
-          state.biz = 'custom';
-          setGroupPill('biz', 'custom');
-        }
         updateEstimator();
       });
     }
@@ -570,10 +526,6 @@ if (chatMicBtn) {
     if (goalCustomEl) {
       goalCustomEl.addEventListener('input', () => {
         state.goalCustom = goalCustomEl.value;
-        if (goalCustomEl.value.trim()) {
-          state.goal = 'custom';
-          setGroupPill('goal', 'custom');
-        }
         updateEstimator();
       });
     }

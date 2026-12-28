@@ -3556,3 +3556,14 @@ body.br-lock {
   transform: translateY(-3px) scale(1.06);
   filter: brightness(1.06);
 }
+
+
+/* Simplified Larger Combo Input Boxes in ROI Calculator */
+.roi-custom-input.roi-combo-input {
+  margin-top: 0.25rem;
+  padding: 0.82rem 1rem;
+  font-size: 0.96rem;
+  border-radius: 12px;
+  border-color: rgba(253, 230, 138, 0.28);
+  background: rgba(255, 255, 255, 0.055);
+}
