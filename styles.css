@@ -246,32 +246,10 @@ a {
   z-index: 0;
   pointer-events: none;
   background:
-    /* Descending Sun Orb (Sunrise high at 12% -> Sunset low at 84%) */
-    radial-gradient(
-      circle 300px at 72% calc(12% + var(--sunset-p) * 72%),
-      rgba(254, 240, 138, calc(0.42 * var(--sunrise-o) + 0.34 * var(--sunset-o))) 0%,
-      rgba(245, 158, 11, calc(0.24 * var(--sunrise-o) + 0.30 * var(--sunset-o))) 42%,
-      transparent 76%
-    ),
-    /* Realistic Morning / Daytime Sky Layer (visible at top) */
     linear-gradient(
       180deg,
-      rgba(14, 58, 102, calc(0.88 * var(--sunrise-o))) 0%,
-      rgba(29, 95, 153, calc(0.75 * var(--sunrise-o))) 48%,
-      rgba(56, 189, 248, calc(0.32 * var(--sunrise-o))) 100%
-    ),
-    /* Warm Golden-Coral Sunset Sky Layer (visible mid-scroll) */
-    linear-gradient(
-      180deg,
-      rgba(49, 22, 48, calc(0.82 * var(--sunset-o))) 0%,
-      rgba(154, 52, 18, calc(0.62 * var(--sunset-o))) 55%,
-      rgba(245, 158, 11, calc(0.38 * var(--sunset-o))) 100%
-    ),
-    /* Deep Night Sky Layer (visible at bottom) */
-    linear-gradient(
-      180deg,
-      rgba(6, 7, 11, calc(0.95 * var(--night-o))) 0%,
-      rgba(10, 14, 28, calc(0.92 * var(--night-o))) 100%
+      rgba(6, 7, 11, calc(0.28 + 0.62 * var(--night-o))) 0%,
+      rgba(6, 7, 11, calc(0.36 + 0.56 * var(--night-o))) 100%
     );
 }
 
