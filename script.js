@@ -656,10 +656,12 @@ if (chatMicBtn) {
         return;
       }
       const marker = window.innerHeight * 0.32;
-      let current = sections[0] ? sections[0].id : 'home';
-      for (const s of sections) {
-        const rect = s.el.getBoundingClientRect();
-        if (rect.top <= marker) {
+      const ordered = sections
+        .slice()
+        .sort((a, b) => a.el.getBoundingClientRect().top - b.el.getBoundingClientRect().top);
+      let current = ordered[0] ? ordered[0].id : 'home';
+      for (const s of ordered) {
+        if (s.el.getBoundingClientRect().top <= marker) {
           current = s.id;
         }
       }
