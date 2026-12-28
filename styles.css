@@ -238,26 +238,43 @@ a {
 
 .sunset-scroll-horizon {
   --sunset-p: 0;
+  --sunrise-o: 1;
+  --sunset-o: 0;
   position: fixed;
   inset: 0;
   z-index: 1;
   pointer-events: none;
   mix-blend-mode: screen;
   background:
+    /* Descending Sun Orb (Sunrise high at 10% -> Sunset low at 86%) */
     radial-gradient(
-      circle 260px at 50% calc(14% + var(--sunset-p) * 76%),
-      rgba(253, 224, 71, 0.22) 0%,
-      rgba(245, 158, 11, 0.18) 38%,
-      transparent 75%
+      circle 280px at 50% calc(10% + var(--sunset-p) * 76%),
+      rgba(254, 240, 138, calc(0.32 * var(--sunrise-o) + 0.24 * var(--sunset-o))) 0%,
+      rgba(245, 158, 11, calc(0.20 * var(--sunrise-o) + 0.26 * var(--sunset-o))) 40%,
+      transparent 76%
     ),
+    /* Bright Morning Sunrise Sky (fades out as you scroll down) */
+    linear-gradient(
+      180deg,
+      rgba(56, 189, 248, calc(0.24 * var(--sunrise-o))) 0%,
+      rgba(253, 224, 71, calc(0.14 * var(--sunrise-o))) 45%,
+      transparent 100%
+    ),
+    /* Warm Amber-Coral Sunset Sky (fades in as you scroll down) */
     radial-gradient(
-      ellipse 110% 48% at 50% calc(18% + var(--sunset-p) * 78%),
-      rgba(245, 158, 11, 0.22) 0%,
-      rgba(251, 113, 133, 0.15) 45%,
-      rgba(124, 45, 18, 0.08) 72%,
+      ellipse 120% 52% at 50% calc(22% + var(--sunset-p) * 74%),
+      rgba(245, 158, 11, calc(0.26 * var(--sunset-o))) 0%,
+      rgba(251, 113, 133, calc(0.20 * var(--sunset-o))) 46%,
+      rgba(124, 45, 18, calc(0.12 * var(--sunset-o))) 76%,
       transparent 100%
     );
   transition: opacity 0.2s ease-out;
+}
+
+@media (max-width: 768px) {
+  #introLogoVideo {
+    object-fit: contain !important;
+  }
 }
 
 .intro-hi-pill {
