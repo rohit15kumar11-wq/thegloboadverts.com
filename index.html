@@ -124,22 +124,25 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=34" />
+  <link rel="stylesheet" href="styles.css?v=35" />
 </head>
 <body>
-  <!-- Cinematic Brand Logo & Tagline Intro Splash (auto-dismiss + instant Skip) -->
+  <!-- Cinematic Motion-Graphics Brand Logo & Tagline Reveal (2.8s auto-dismiss + instant Skip) -->
   <div class="intro-splash" id="introSplash" role="dialog" aria-label="Welcome to THE GLOBO ADVERTS">
     <div class="intro-bg-glow" aria-hidden="true"></div>
     <div class="intro-inner">
       <div class="intro-logo-stage">
+        <div class="intro-logo-orbit intro-orbit-outer" aria-hidden="true"></div>
+        <div class="intro-logo-orbit intro-orbit-inner" aria-hidden="true"></div>
         <div class="intro-logo-ring" aria-hidden="true"></div>
         <div class="intro-logo-frame">
           <img src="logo.jpg" onerror="this.onerror=null;this.src='assets/logo.jpg';" alt="THE GLOBO ADVERTS" class="intro-logo-img" />
+          <div class="intro-logo-sheen" aria-hidden="true"></div>
         </div>
       </div>
       <div class="intro-title">
-        <span>THE GLOBO</span>
-        <span class="gradient-text">ADVERTS</span>
+        <span class="intro-word-1">THE GLOBO</span>
+        <span class="gradient-text intro-word-2">ADVERTS</span>
       </div>
       <p class="intro-tagline">Ideas That Connect. Brands That Grow.</p>
       <div class="intro-progress">
@@ -160,7 +163,7 @@
         setTimeout(function(){ if(s&&s.parentNode) s.remove(); }, 600);
       }
       if(bar){ requestAnimationFrame(function(){ bar.style.width='100%'; }); }
-      setTimeout(closeIntro, 2400);
+      setTimeout(closeIntro, 2800);
     })();
   </script>
 
@@ -1030,23 +1033,25 @@
           <!-- Blog 0 (28 Dec 2026): Why 10K Followers Don't Become Leads -->
           <article class="blog-card blog-card-flagship">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/blog-followers-to-leads-cover.jpg" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/blog-followers-to-leads.mp4" type="video/mp4" />
-              </video>
+              <img src="assets/blog-followers-to-leads-cover.jpg" alt="Why 10,000 Followers Don’t Become Leads" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
               <span class="blog-media-badge blog-tag-gold">★ New • 28 Dec 2026</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
                 <span>Lead Generation</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Why 10,000 Followers Don’t Become Leads (And How to Fix It With a 1-Tap WhatsApp Funnel)</h3>
-              <p>Getting views and followers on Instagram but zero business enquiries? Followers watch for content—not to guess how to buy. Pair an irresistible entry offer with a sub-2.5s 1-tap WhatsApp funnel.</p>
+              <p>Getting views and followers on Instagram but zero business enquiries? Pair an irresistible entry offer with a sub-2.5s 1-tap WhatsApp funnel.</p>
               <details class="blog-expand">
-                <summary>Read Full 900-Word Guide &amp; Funnel Checklist</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
                   <p><strong>The Hidden Gap:</strong> When a buyer watches your Reel, you have a 3-to-5 second window of intent. If your bio link is slow or hides a 7-field form, up to 70% of warm enquiries bounce.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="showcase-social.jpg" alt="Social Media Funnel Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="process-banner.jpg" alt="1-Tap WhatsApp Lead Flow" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
                   <ul>
                     <li><strong>1. Irresistible Entry Offer:</strong> Replace vague "DM us" CTAs with a zero-risk Free 5-Min Audit or Growth Roadmap.</li>
                     <li><strong>2. 1-Tap WhatsApp Funnel:</strong> Route traffic straight into a pre-filled WhatsApp chat (<code>+91 93100 28162</code>) so prospects just tap Send.</li>
@@ -1073,28 +1078,32 @@
           <!-- Blog 02 (30 Dec 2026 (Wed)): Google Business Profile 2027 Checklist: Rank Top 3 on Google Maps &amp; AI Local Search -->
           <article class="blog-card blog-card-flagship">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-02-GBP-2027-Checklist-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-07-SEO-GEO-AEO.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 30 Dec 2026 (Wed)</span>
+              <img src="assets/Cover-02-GBP-2027-Checklist-16x9.png" alt="Google Business Profile 2027 Checklist: Rank Top 3 on Google Maps &amp; AI Local Search" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">30 Dec 2026 (Wed)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Local SEO</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Google Business Profile 2027 Checklist: Rank Top 3 on Google Maps &amp; AI Local Search</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>A 3-step Google Business Profile system—weekly posts, geotagged photos, and review velocity—to rank Top 3 on Maps.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-seo.jpg" alt="Google Business Profile 2027 Checklist: Rank Top 3 on Google Maps &amp; AI Local Search Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="about-banner.jpg" alt="Google Business Profile 2027 Checklist: Rank Top 3 on Google Maps &amp; AI Local Search Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Weekly GBP Posts:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Geotagged Photos:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. 5-Star Review Velocity ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://support.google.com/business/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1115,28 +1124,32 @@
           <!-- Blog 03 (01 Jan 2027 (Fri)): 2027 Digital Marketing Trends That Win: Why repeatable systems beat random posting all year -->
           <article class="blog-card blog-card-flagship">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-03-2027-Marketing-Trends-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Special-New-Year-2027.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 01 Jan 2027 (Fri)</span>
+              <img src="assets/Cover-03-2027-Marketing-Trends-16x9.png" alt="2027 Digital Marketing Trends That Win: Why repeatable systems beat random posting all year" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">01 Jan 2027 (Fri)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>2027 Trends</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>2027 Digital Marketing Trends That Win: Why repeatable systems beat random posting all year</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Why repeatable systems beat random posting in 2027: 1.5s video hooks, unified brand kits, and AI Search + WhatsApp.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="showcase-ai.jpg" alt="2027 Digital Marketing Trends That Win: Why repeatable systems beat random posting all year Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="process-banner.jpg" alt="2027 Digital Marketing Trends That Win: Why repeatable systems beat random posting all year Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. 1.5s Video Hooks:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Unified Brand Kit:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. AI Search + WhatsApp ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1157,28 +1170,32 @@
           <!-- Blog 04 (04 Jan 2027 (Mon)): Meta Ads vs Google Ads 2027: Where should Delhi NCR brands invest their ad budget first? -->
           <article class="blog-card blog-card-flagship">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-04-Meta-vs-Google-Ads-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-09-Clicks-Not-Customers.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 04 Jan 2027 (Mon)</span>
+              <img src="assets/Cover-04-Meta-vs-Google-Ads-16x9.png" alt="Meta Ads vs Google Ads 2027: Where should Delhi NCR brands invest their ad budget first?" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">04 Jan 2027 (Mon)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Paid Ads</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Meta Ads vs Google Ads 2027: Where should Delhi NCR brands invest their ad budget first?</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>When to run Google Ads for high-intent demand vs Meta Ads for discovery—and how to retarget both straight to WhatsApp.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-analytics.jpg" alt="Meta Ads vs Google Ads 2027: Where should Delhi NCR brands invest their ad budget first? Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-social.jpg" alt="Meta Ads vs Google Ads 2027: Where should Delhi NCR brands invest their ad budget first? Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Google: High Intent:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Meta: Demand Creation:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Retarget to WhatsApp ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://ads.google.com/home/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1197,30 +1214,34 @@
           </article>
 
           <!-- Blog 05 (06 Jan 2027 (Wed)): SEO + AEO + GEO Rank in AI Answers: Get your brand cited by Google, ChatGPT &amp; Gemini -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-05-SEO-AEO-GEO-2027-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-07-SEO-GEO-AEO.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 06 Jan 2027 (Wed)</span>
+              <img src="assets/Cover-05-SEO-AEO-GEO-2027-16x9.png" alt="SEO + AEO + GEO Rank in AI Answers: Get your brand cited by Google, ChatGPT &amp; Gemini" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">06 Jan 2027 (Wed)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>SEO + AEO + GEO</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>SEO + AEO + GEO Rank in AI Answers: Get your brand cited by Google, ChatGPT &amp; Gemini</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Ranking #1 on Google isn&#x27;t enough anymore. Combine SEO, AEO snippets, and GEO so ChatGPT &amp; Gemini cite your brand.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="showcase-ai.jpg" alt="SEO + AEO + GEO Rank in AI Answers: Get your brand cited by Google, ChatGPT &amp; Gemini Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="service-seo.jpg" alt="SEO + AEO + GEO Rank in AI Answers: Get your brand cited by Google, ChatGPT &amp; Gemini Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. SEO: Organic Links:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. AEO: Direct Snippets:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. GEO: AI Citations ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://developers.google.com/search" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1239,30 +1260,34 @@
           </article>
 
           <!-- Blog 06 (08 Jan 2027 (Fri)): Why Ad Clicks Don’t Convert: Fix your landing page speed &amp; 1-tap WhatsApp flow -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-06-Clicks-Not-Customers-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-09-Clicks-Not-Customers.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 08 Jan 2027 (Fri)</span>
+              <img src="assets/Cover-06-Clicks-Not-Customers-16x9.png" alt="Why Ad Clicks Don’t Convert: Fix your landing page speed &amp; 1-tap WhatsApp flow" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">08 Jan 2027 (Fri)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Conversion</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Why Ad Clicks Don’t Convert: Fix your landing page speed &amp; 1-tap WhatsApp flow</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Paying for ad clicks that vanish in 3 seconds? Fix your sub-2.5s mobile hub and pre-filled 1-tap WhatsApp enquiry flow.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-web.jpg" alt="Why Ad Clicks Don’t Convert: Fix your landing page speed &amp; 1-tap WhatsApp flow Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="process-banner.jpg" alt="Why Ad Clicks Don’t Convert: Fix your landing page speed &amp; 1-tap WhatsApp flow Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Ad Clicks ≠ Leads:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Sub-2.5s Mobile Hub:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Pre-Filled WhatsApp ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1281,30 +1306,34 @@
           </article>
 
           <!-- Blog 07 (11 Jan 2027 (Mon)): 5 Google Ads Mistakes to Stop: Eliminate wasted clicks and scale qualified enquiries -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-07-5-Google-Ads-Mistakes-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-09-Clicks-Not-Customers.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 11 Jan 2027 (Mon)</span>
+              <img src="assets/Cover-07-5-Google-Ads-Mistakes-16x9.png" alt="5 Google Ads Mistakes to Stop: Eliminate wasted clicks and scale qualified enquiries" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">11 Jan 2027 (Mon)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Google Ads</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>5 Google Ads Mistakes to Stop: Eliminate wasted clicks and scale qualified enquiries</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Stop losing budget to broad-match leaks and missing negative keywords—track real WhatsApp conversations instead of vanity clicks.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-analytics.jpg" alt="5 Google Ads Mistakes to Stop: Eliminate wasted clicks and scale qualified enquiries Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="service-seo.jpg" alt="5 Google Ads Mistakes to Stop: Eliminate wasted clicks and scale qualified enquiries Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Broad Match Leaks:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Missing Negatives:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. WhatsApp Tracking ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://ads.google.com/home/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1323,30 +1352,34 @@
           </article>
 
           <!-- Blog 08 (13 Jan 2027 (Wed)): The 5-Second Hero Audit: Stop losing 50%+ of mobile visitors in 3 seconds -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-08-5-Second-Hero-Audit-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-04-Website-Hero.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 13 Jan 2027 (Wed)</span>
+              <img src="assets/Cover-08-5-Second-Hero-Audit-16x9.png" alt="The 5-Second Hero Audit: Stop losing 50%+ of mobile visitors in 3 seconds" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">13 Jan 2027 (Wed)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Web Design</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>The 5-Second Hero Audit: Stop losing 50%+ of mobile visitors in 3 seconds</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Your website has 5 seconds to earn trust on mobile. Use this 1-line value + sub-2.5s load + bold WhatsApp CTA audit.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-web.jpg" alt="The 5-Second Hero Audit: Stop losing 50%+ of mobile visitors in 3 seconds Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-brand.jpg" alt="The 5-Second Hero Audit: Stop losing 50%+ of mobile visitors in 3 seconds Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Clear 1-Line Value:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Sub-2.5s Mobile Load:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Bold WhatsApp CTA ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://web.dev/vitals/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1365,30 +1398,34 @@
           </article>
 
           <!-- Blog 09 (15 Jan 2027 (Fri)): Branding vs Performance Ads: Why combining identity + ads lowers your cost per lead -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-09-Branding-vs-Performance-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-11-5s-Trust-Audit.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 15 Jan 2027 (Fri)</span>
+              <img src="assets/Cover-09-Branding-vs-Performance-16x9.png" alt="Branding vs Performance Ads: Why combining identity + ads lowers your cost per lead" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">15 Jan 2027 (Fri)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Brand + Ads</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Branding vs Performance Ads: Why combining identity + ads lowers your cost per lead</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Performance ads capture demand; consistent brand identity lowers your cost per lead and builds compounding trust.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-branding.jpg" alt="Branding vs Performance Ads: Why combining identity + ads lowers your cost per lead Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-brand.jpg" alt="Branding vs Performance Ads: Why combining identity + ads lowers your cost per lead Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Brand = Lower CPA:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Performance = Demand:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Compounding Trust ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.hubspot.com/marketing-statistics" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1407,30 +1444,34 @@
           </article>
 
           <!-- Blog 10 (18 Jan 2027 (Mon)): Reels vs Shorts vs LinkedIn Video: Where should founders post short-form video in 2027? -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-10-Reels-Shorts-LinkedIn-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-10-Reels-vs-Shorts-vs-LI.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 18 Jan 2027 (Mon)</span>
+              <img src="assets/Cover-10-Reels-Shorts-LinkedIn-16x9.png" alt="Reels vs Shorts vs LinkedIn Video: Where should founders post short-form video in 2027?" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">18 Jan 2027 (Mon)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Video Strategy</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Reels vs Shorts vs LinkedIn Video: Where should founders post short-form video in 2027?</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Instagram Reels for fast reach, YouTube Shorts for search views, and LinkedIn Video for B2B leads—the 2027 split.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="showcase-video.jpg" alt="Reels vs Shorts vs LinkedIn Video: Where should founders post short-form video in 2027? Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-social.jpg" alt="Reels vs Shorts vs LinkedIn Video: Where should founders post short-form video in 2027? Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Reels: Fast Reach:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Shorts: Search Views:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. LinkedIn: B2B Leads ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://business.linkedin.com/marketing-solutions" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1449,30 +1490,34 @@
           </article>
 
           <!-- Blog 11 (20 Jan 2027 (Wed)): The 2-2-1 Brand Identity System: Two colours, two fonts, one layout—unmistakable recall -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-11-2-2-1-Brand-Identity-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-06-Brand-Galti-2.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 20 Jan 2027 (Wed)</span>
+              <img src="assets/Cover-11-2-2-1-Brand-Identity-16x9.png" alt="The 2-2-1 Brand Identity System: Two colours, two fonts, one layout—unmistakable recall" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">20 Jan 2027 (Wed)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Brand Identity</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>The 2-2-1 Brand Identity System: Two colours, two fonts, one layout—unmistakable recall</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Two colours, two fonts, one layout. Lock the 2-2-1 visual identity system so buyers recognize your brand in 3 seconds.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-branding.jpg" alt="The 2-2-1 Brand Identity System: Two colours, two fonts, one layout—unmistakable recall Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-brand.jpg" alt="The 2-2-1 Brand Identity System: Two colours, two fonts, one layout—unmistakable recall Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Stop Random Styles:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Lock 2-2-1 System:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Instant Authority ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.hubspot.com/marketing-statistics" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1491,30 +1536,34 @@
           </article>
 
           <!-- Blog 12 (22 Jan 2027 (Fri)): 3 Questions Before Hiring an Agency: How to spot real lead tracking vs vanity reporting -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-12-3-Founder-Questions-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-14-3-Founder-Questions.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 22 Jan 2027 (Fri)</span>
+              <img src="assets/Cover-12-3-Founder-Questions-16x9.png" alt="3 Questions Before Hiring an Agency: How to spot real lead tracking vs vanity reporting" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">22 Jan 2027 (Fri)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Founder Guide</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>3 Questions Before Hiring an Agency: How to spot real lead tracking vs vanity reporting</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Three essential questions to ask any agency before signing a retainer—separate real lead tracking from vanity reports.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="about-banner.jpg" alt="3 Questions Before Hiring an Agency: How to spot real lead tracking vs vanity reporting Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="process-banner.jpg" alt="3 Questions Before Hiring an Agency: How to spot real lead tracking vs vanity reporting Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Track Real Leads:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. In-House Creative:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. 30-Day Roadmap ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.thegloboadverts.com/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1533,30 +1582,34 @@
           </article>
 
           <!-- Blog 13 (25 Jan 2027 (Mon)): Brand Freedom Beyond Algorithms: Own your website, search authority &amp; direct leads -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-13-Brand-Freedom-2027-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-16-Republic-Day-Brand-Freedom.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 25 Jan 2027 (Mon)</span>
+              <img src="assets/Cover-13-Brand-Freedom-2027-16x9.png" alt="Brand Freedom Beyond Algorithms: Own your website, search authority &amp; direct leads" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">25 Jan 2027 (Mon)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Brand Freedom</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>Brand Freedom Beyond Algorithms: Own your website, search authority &amp; direct leads</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>Stop renting reach from shifting algorithms. Own your website, search authority, and direct WhatsApp lead pipeline.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="service-seo.jpg" alt="Brand Freedom Beyond Algorithms: Own your website, search authority &amp; direct leads Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="showcase-ai.jpg" alt="Brand Freedom Beyond Algorithms: Own your website, search authority &amp; direct leads Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Algorithms Shift:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Own Your Platform:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Direct WhatsApp ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://developers.google.com/search" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1575,30 +1628,34 @@
           </article>
 
           <!-- Blog 14 (27 Jan 2027 (Wed)): 2027 Performance Growth Playbook: Full-funnel system: Content + Ads + AI Search + CRM -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-14-Performance-Playbook-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-15-2027-AI-Checklist.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 27 Jan 2027 (Wed)</span>
+              <img src="assets/Cover-14-Performance-Playbook-16x9.png" alt="2027 Performance Growth Playbook: Full-funnel system: Content + Ads + AI Search + CRM" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">27 Jan 2027 (Wed)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Growth Playbook</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>2027 Performance Growth Playbook: Full-funnel system: Content + Ads + AI Search + CRM</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>The full-funnel 2027 growth blueprint uniting short-form content, paid ads, AI search visibility, and 1-tap WhatsApp CRM.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="process-banner.jpg" alt="2027 Performance Growth Playbook: Full-funnel system: Content + Ads + AI Search + CRM Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="service-analytics.jpg" alt="2027 Performance Growth Playbook: Full-funnel system: Content + Ads + AI Search + CRM Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. Capture Attention:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Build Brand Trust:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Convert in 1 Tap ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://business.whatsapp.com/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1617,30 +1674,34 @@
           </article>
 
           <!-- Blog 15 (29 Jan 2027 (Fri)): 30 Days Systems vs 365 Guesswork: How structured January execution sets up Q1 scale -->
-          <article class="blog-card blog-card-flagship">
+          <article class="blog-card blog-card-flagship blog-card-extra" style="display:none;">
             <div class="blog-media">
-              <video controls preload="metadata" poster="assets/Cover-15-Jan-Recap-Case-Study-16x9.png" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;">
-                <source src="assets/Reel-17-Jan-2027-Growth-Recap.mp4" type="video/mp4" />
-              </video>
-              <span class="blog-media-badge blog-tag-gold">★ 29 Jan 2027 (Fri)</span>
+              <img src="assets/Cover-15-Jan-Recap-Case-Study-16x9.png" alt="30 Days Systems vs 365 Guesswork: How structured January execution sets up Q1 scale" loading="lazy" style="width:100%;height:100%;object-fit:cover;border-radius:inherit;" />
+              <span class="blog-media-badge blog-tag-gold">29 Jan 2027 (Fri)</span>
             </div>
             <div class="blog-body">
               <div class="blog-meta">
-                <span>2027 Growth Series</span>
+                <span>Case Study</span>
                 <span>•</span>
-                <span>5 min read + Video</span>
+                <span>6 min read</span>
               </div>
               <h3>30 Days Systems vs 365 Guesswork: How structured January execution sets up Q1 scale</h3>
-              <p>Most ambitious brands across Delhi NCR invest in digital marketing, yet struggle to convert attention into enquiries without a unified system.</p>
+              <p>How 30 days of structured multi-channel execution outperforms 365 days of guesswork and sets up Q1 scale.</p>
               <details class="blog-expand">
-                <summary>Read Full Guide &amp; 3-Step Framework</summary>
+                <summary>Read Full Article &amp; Framework</summary>
                 <div class="blog-full-copy">
-                  <p><strong>Why It Matters:</strong> Prospects decide trust in under <strong>5 seconds</strong>. Pair clear positioning with a fast <strong>sub-2.5s mobile hub</strong> and a <strong>1-tap WhatsApp flow</strong>.</p>
+                  <p><strong>Why Most Brands Lose High-Intent Buyers:</strong> Across Delhi NCR (Noida, Greater Noida West, Ghaziabad, Gurugram &amp; Delhi), prospects judge your credibility in under <strong>5 seconds</strong>. When your positioning, mobile speed, and enquiry flow aren't unified, warm buyers quietly leave for competitors.</p>
+                  <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.65rem;margin:0.85rem 0;">
+                    <img src="showcase-social.jpg" alt="30 Days Systems vs 365 Guesswork: How structured January execution sets up Q1 scale Strategy" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(212,175,55,0.25);" />
+                    <img src="about-banner.jpg" alt="30 Days Systems vs 365 Guesswork: How structured January execution sets up Q1 scale Execution" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;border:1px solid rgba(0,201,141,0.25);" />
+                  </div>
+                  <p><strong>The 3-Step 2027 Execution Framework:</strong></p>
                   <ul>
                     <li><strong>1. 01. 30-Day Consistency:</strong> Eliminate guesswork by auditing where buyers currently drop off—whether that is weak hooks, outdated local listings, or slow mobile load times.</li>
                     <li><strong>2. 02. Multi-Channel Sync:</strong> Align your visual identity, structured website messaging, and platform-specific creative formats so prospects recognize and trust your brand instantly.</li>
                     <li><strong>3. 03. Scale Ready Q1 ✓:</strong> Never bury your contact details. Route every visitor, Reel viewer, and ad click into a fast <strong>sub-2.5 second mobile hub</strong> connected to a <strong>1-tap WhatsApp enquiry flow</strong>.</li>
                   </ul>
+                  <p><strong>Quick Action Checklist:</strong> Audit your 5-second mobile headline, unify your brand colours &amp; NAP across Google/Meta/LinkedIn, and measure real WhatsApp conversations instead of vanity likes.</p>
                   <p class="blog-tip"><strong>Sources &amp; Benchmarks:</strong>
                     <a href="https://www.thegloboadverts.com/" target="_blank" rel="noopener">Official Platform Guidelines</a> •
                     <a href="https://www.thinkwithgoogle.com/" target="_blank" rel="noopener">Think with Google</a> •
@@ -1837,6 +1898,13 @@
           </div>
           <p class="blog-disclaimer"><strong>Disclaimer:</strong> These guides are shared for educational and informational purposes only. Digital marketing, SEO, Google Maps, and AI search algorithms evolve continuously, and outcomes vary based on industry, budget, competition, and execution. No specific ranking, traffic, or revenue result is guaranteed. All third-party brand and platform names mentioned belong to their respective owners.</p>
         </div>
+        <!-- BEGIN_BLOG_TOGGLE -->
+        <div style="text-align:center;margin-top:2rem;">
+          <button type="button" id="toggleAllBlogsBtn" class="btn btn-outline" style="padding:0.85rem 1.8rem;border-radius:999px;border:1px solid rgba(212,175,55,0.55);background:rgba(212,175,55,0.08);color:#fde68a;font-weight:700;cursor:pointer;" onclick="var ex=document.querySelectorAll('.blog-card-extra');var show=this.getAttribute('data-open')!=='1';ex.forEach(function(el){el.style.display=show?'':'none';});this.setAttribute('data-open',show?'1':'0');this.textContent=show?'Show Fewer Blogs ↑':'Explore All 15 Growth Blogs (Jan 2027) →';">
+            Explore All 15 Growth Blogs (Jan 2027) →
+          </button>
+        </div>
+        <!-- END_BLOG_TOGGLE -->
       </div>
     </section>
 

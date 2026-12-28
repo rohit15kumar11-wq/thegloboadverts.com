@@ -96,6 +96,31 @@ a {
   display: grid;
   place-items: center;
   margin-bottom: 1.5rem;
+  perspective: 900px;
+}
+
+.intro-logo-orbit {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
+}
+
+.intro-orbit-outer {
+  width: min(62vw, 244px);
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid rgba(212, 175, 55, 0.38);
+  border-top-color: #fde68a;
+  border-right-color: transparent;
+  animation: introOrbitCW 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+.intro-orbit-inner {
+  width: min(54vw, 212px);
+  aspect-ratio: 1 / 1;
+  border: 1.5px solid rgba(0, 201, 141, 0.38);
+  border-bottom-color: #00c98d;
+  border-left-color: transparent;
+  animation: introOrbitCCW 2.8s cubic-bezier(0.22, 1, 0.36, 1) forwards;
 }
 
 .intro-logo-ring {
@@ -104,9 +129,9 @@ a {
   aspect-ratio: 1 / 1;
   border-radius: 50%;
   background: conic-gradient(from 0deg, #d4af37, #00c98d, #f59e0b, #d4af37);
-  filter: blur(18px);
-  opacity: 0.55;
-  animation: introLogoSpin 5s linear infinite;
+  filter: blur(20px);
+  opacity: 0.62;
+  animation: introLogoSpin 3.2s linear infinite;
 }
 
 .intro-logo-frame {
@@ -115,12 +140,12 @@ a {
   aspect-ratio: 1 / 1;
   border-radius: 32px;
   padding: 4px;
-  background: linear-gradient(135deg, rgba(212, 175, 55, 0.95), rgba(0, 201, 141, 0.75), rgba(232, 207, 138, 0.95));
+  background: linear-gradient(135deg, rgba(212, 175, 55, 0.98), rgba(0, 201, 141, 0.8), rgba(232, 207, 138, 0.98));
   box-shadow:
-    0 24px 60px rgba(0, 0, 0, 0.7),
-    0 0 42px rgba(212, 175, 55, 0.28),
-    0 0 60px rgba(0, 201, 141, 0.16);
-  animation: introPop 0.75s cubic-bezier(0.22, 1, 0.36, 1) both;
+    0 24px 60px rgba(0, 0, 0, 0.75),
+    0 0 48px rgba(212, 175, 55, 0.35),
+    0 0 64px rgba(0, 201, 141, 0.2);
+  animation: introLogoKinetic 1.05s cubic-bezier(0.22, 1, 0.36, 1) both;
   overflow: hidden;
 }
 
@@ -130,13 +155,60 @@ a {
   border-radius: 28px;
   object-fit: cover;
   display: block;
-  animation: introGreeterZoom 2.4s ease-out forwards;
+  animation: introGreeterZoom 2.8s ease-out forwards;
+}
+
+.intro-logo-sheen {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(115deg, transparent 25%, rgba(255, 255, 255, 0.45) 48%, rgba(253, 230, 138, 0.5) 52%, transparent 72%);
+  transform: translateX(-140%);
+  animation: introSheenSweep 1.3s ease-in-out 0.65s forwards;
+  pointer-events: none;
+}
+
+.intro-word-1 {
+  display: inline-block;
+  animation: introWordReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+}
+
+.intro-word-2 {
+  display: inline-block;
+  animation: introWordReveal 0.75s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
 }
 
 .intro-progress-logo {
   animation: none !important;
   width: 0%;
-  transition: width 2.25s cubic-bezier(0.22, 1, 0.36, 1);
+  transition: width 2.65s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@keyframes introLogoKinetic {
+  0% { opacity: 0; transform: scale(0.55) rotateY(-28deg) translateY(18px); }
+  65% { opacity: 1; transform: scale(1.05) rotateY(6deg) translateY(-2px); }
+  100% { opacity: 1; transform: scale(1) rotateY(0deg) translateY(0); }
+}
+
+@keyframes introOrbitCW {
+  0% { opacity: 0; transform: scale(0.6) rotate(0deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0.9; transform: scale(1.08) rotate(220deg); }
+}
+
+@keyframes introOrbitCCW {
+  0% { opacity: 0; transform: scale(0.65) rotate(0deg); }
+  30% { opacity: 1; }
+  100% { opacity: 0.85; transform: scale(1.04) rotate(-200deg); }
+}
+
+@keyframes introSheenSweep {
+  0% { transform: translateX(-140%); }
+  100% { transform: translateX(150%); }
+}
+
+@keyframes introWordReveal {
+  0% { opacity: 0; transform: translateY(16px) scale(0.95); letter-spacing: 0.14em; }
+  100% { opacity: 1; transform: translateY(0) scale(1); letter-spacing: 0.02em; }
 }
 
 @keyframes introLogoSpin {
@@ -155,12 +227,12 @@ a {
   top: 0;
   left: 0;
   width: 100%;
-  height: 3px;
+  height: 4px;
   z-index: 10000;
   transform-origin: left center;
   transform: scaleX(0);
-  background: linear-gradient(90deg, #fde68a 0%, #f59e0b 28%, #fb7185 62%, #d4af37 100%);
-  box-shadow: 0 0 14px rgba(245, 158, 11, 0.65);
+  background: linear-gradient(90deg, #fef08a 0%, #f59e0b 32%, #fb7185 68%, #d4af37 100%);
+  box-shadow: 0 0 18px rgba(245, 158, 11, 0.85);
   pointer-events: none;
 }
 
@@ -168,17 +240,24 @@ a {
   --sunset-p: 0;
   position: fixed;
   inset: 0;
-  z-index: 0;
+  z-index: 1;
   pointer-events: none;
+  mix-blend-mode: screen;
   background:
     radial-gradient(
-      ellipse 85% 42% at 50% calc(12% + var(--sunset-p) * 82%),
-      rgba(245, 158, 11, 0.16) 0%,
-      rgba(251, 113, 133, 0.10) 42%,
-      rgba(212, 175, 55, 0.05) 68%,
+      circle 260px at 50% calc(14% + var(--sunset-p) * 76%),
+      rgba(253, 224, 71, 0.22) 0%,
+      rgba(245, 158, 11, 0.18) 38%,
+      transparent 75%
+    ),
+    radial-gradient(
+      ellipse 110% 48% at 50% calc(18% + var(--sunset-p) * 78%),
+      rgba(245, 158, 11, 0.22) 0%,
+      rgba(251, 113, 133, 0.15) 45%,
+      rgba(124, 45, 18, 0.08) 72%,
       transparent 100%
     );
-  transition: opacity 0.25s ease-out;
+  transition: opacity 0.2s ease-out;
 }
 
 .intro-hi-pill {
