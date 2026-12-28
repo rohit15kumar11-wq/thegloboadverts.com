@@ -240,8 +240,12 @@
         if(bar) bar.style.transform='scaleX(' + p + ')';
         if(horizon){
           horizon.style.setProperty('--sunset-p', p.toFixed(4));
-          horizon.style.setProperty('--sunrise-o', Math.max(0, 1 - p * 1.45).toFixed(3));
-          horizon.style.setProperty('--sunset-o', Math.min(1, p * 1.35).toFixed(3));
+          var sunriseO = Math.max(0, 1 - p * 2.1);
+          var sunsetO = Math.max(0, 1 - Math.abs(p - 0.52) * 2.2);
+          var nightO = Math.max(0, (p - 0.55) / 0.45);
+          horizon.style.setProperty('--sunrise-o', sunriseO.toFixed(3));
+          horizon.style.setProperty('--sunset-o', sunsetO.toFixed(3));
+          horizon.style.setProperty('--night-o', Math.min(1, nightO).toFixed(3));
         }
         ticking=false;
       }
