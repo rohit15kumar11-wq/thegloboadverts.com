@@ -133,7 +133,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
-  <link rel="stylesheet" href="styles.css?v=37" />
+  <link rel="stylesheet" href="styles.css?v=39" />
 </head>
 <body>
   <!-- 60fps Canvas Particles, Lines & Compact Logo Motion-Graphics Intro (2.5s auto-dismiss, zero video stutter) -->
@@ -409,12 +409,16 @@
       </a>
 
       <nav class="nav-links" id="navLinks" aria-label="Primary Navigation">
-        <a href="#home">Home</a>
+        <a href="#home" class="nav-active">Home</a>
         <a href="#services">Services</a>
         <a href="#clients">Clients</a>
         <a href="#about">About</a>
         <a href="#showcase">Work</a>
         <a href="#blog">Blog</a>
+        <a href="#growth-studio" class="nav-growth-link" title="2027 Growth &amp; ROI Calculator">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          <span>ROI</span>
+        </a>
         <a href="#faq">FAQ</a>
         <a href="#contact">Contact</a>
         <a href="#contact" class="nav-cta">Book a Call</a>
@@ -2153,27 +2157,35 @@
             </div>
 
             <div class="roi-group">
-              <label class="roi-label">1. Business Type</label>
+              <label class="roi-label" for="roiBizCustom">1. Business Type</label>
               <div class="roi-pills" data-group="biz">
                 <button type="button" class="roi-pill active" data-val="local">Local Business / Clinic</button>
                 <button type="button" class="roi-pill" data-val="d2c">Startup / D2C Brand</button>
                 <button type="button" class="roi-pill" data-val="b2b">B2B / Real Estate</button>
+                <button type="button" class="roi-pill" data-val="custom">Other / Custom</button>
               </div>
+              <input type="text" id="roiBizCustom" class="roi-custom-input" placeholder="Or type your business (e.g. Salon, Coaching, SaaS, Cafe)..." aria-label="Custom business type" />
             </div>
 
             <div class="roi-group">
-              <label class="roi-label">2. Primary Focus</label>
+              <label class="roi-label" for="roiGoalCustom">2. Primary Focus</label>
               <div class="roi-pills" data-group="goal">
                 <button type="button" class="roi-pill active" data-val="seo">Local SEO + Google Maps</button>
                 <button type="button" class="roi-pill" data-val="social">Reels + 10K Social Growth</button>
                 <button type="button" class="roi-pill" data-val="ads">Meta &amp; Google Lead Ads</button>
+                <button type="button" class="roi-pill" data-val="custom">Other / Custom Goal</button>
               </div>
+              <input type="text" id="roiGoalCustom" class="roi-custom-input" placeholder="Or type your goal (e.g. Website, Branding, YouTube)..." aria-label="Custom primary focus" />
             </div>
 
             <div class="roi-group">
               <div class="roi-slider-head">
-                <label class="roi-label" for="roiBudget">3. Monthly Growth Focus</label>
-                <strong class="roi-budget-val" id="roiBudgetDisplay">₹35,000 / mo</strong>
+                <label class="roi-label" for="roiBudgetCustom">3. Monthly Growth Focus</label>
+                <div class="roi-budget-input-wrap">
+                  <span>₹</span>
+                  <input type="number" id="roiBudgetCustom" class="roi-budget-num" min="5000" max="1000000" step="1000" value="35000" aria-label="Custom monthly budget in INR" />
+                  <span>/ mo</span>
+                </div>
               </div>
               <input type="range" id="roiBudget" class="roi-range" min="15000" max="150000" step="5000" value="35000" aria-label="Monthly Growth Budget" />
             </div>
@@ -2445,7 +2457,7 @@
     })();
   </script>
 
-  <script src="script.js?v=22"></script>
+  <script src="script.js?v=24"></script>
 
   <!--Start of Tawk.to Script-->
   <script type="text/javascript">

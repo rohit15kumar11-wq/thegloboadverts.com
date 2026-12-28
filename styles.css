@@ -3286,3 +3286,91 @@ body.br-lock {
     transition: none;
   }
 }
+
+
+/* =========================================================
+   Active Navbar Scroll-Spy Pop-Up & Growth ROI Icon Link
+   ========================================================= */
+.nav-links a:not(.nav-cta) {
+  position: relative;
+  padding: 0.34rem 0.62rem;
+  border-radius: 999px;
+  transition: transform 0.22s ease, color 0.22s ease, background 0.22s ease, box-shadow 0.22s ease;
+}
+
+.nav-links a.nav-growth-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.32rem;
+  color: #fde68a;
+  border: 1px solid rgba(253, 230, 138, 0.28);
+  background: rgba(245, 158, 11, 0.1);
+}
+
+.nav-links a:not(.nav-cta).nav-active {
+  color: #fde68a;
+  background: rgba(253, 230, 138, 0.14);
+  box-shadow: 0 4px 16px rgba(245, 158, 11, 0.22), inset 0 0 0 1px rgba(253, 230, 138, 0.45);
+  transform: translateY(-2px) scale(1.06);
+  font-weight: 700;
+}
+
+.nav-links a:not(.nav-cta).nav-active::after {
+  content: "";
+  position: absolute;
+  left: 22%;
+  right: 22%;
+  bottom: -4px;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(90deg, #fde68a, #38bdf8);
+}
+
+
+.roi-custom-input {
+  width: 100%;
+  margin-top: 0.55rem;
+  padding: 0.58rem 0.85rem;
+  border-radius: 10px;
+  border: 1px solid var(--border-subtle);
+  background: rgba(255, 255, 255, 0.04);
+  color: #ffffff;
+  font-size: 0.86rem;
+  font-family: inherit;
+  outline: none;
+  transition: border-color 0.2s ease, background 0.2s ease;
+}
+
+.roi-custom-input::placeholder {
+  color: var(--text-dim);
+}
+
+.roi-custom-input:focus {
+  border-color: rgba(253, 230, 138, 0.65);
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.roi-budget-input-wrap {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  padding: 0.24rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(253, 230, 138, 0.35);
+  background: rgba(245, 158, 11, 0.12);
+  color: #fde68a;
+  font-size: 0.86rem;
+  font-weight: 700;
+}
+
+.roi-budget-num {
+  width: 78px;
+  background: transparent;
+  border: none;
+  color: #fde68a;
+  font-size: 0.9rem;
+  font-weight: 700;
+  font-family: inherit;
+  outline: none;
+  text-align: right;
+}

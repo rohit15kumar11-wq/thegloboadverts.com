@@ -475,9 +475,11 @@ if (chatMicBtn) {
   // Interactive 2027 ROI Estimator
   const estimator = document.getElementById('roiEstimator');
   if (estimator) {
-    const state = { biz: 'local', goal: 'seo', budget: 35000 };
+    const state = { biz: 'local', goal: 'seo', budget: 35000, bizCustom: '', goalCustom: '' };
     const budgetEl = document.getElementById('roiBudget');
-    const budgetDisplay = document.getElementById('roiBudgetDisplay');
+    const budgetNumEl = document.getElementById('roiBudgetCustom');
+    const bizCustomEl = document.getElementById('roiBizCustom');
+    const goalCustomEl = document.getElementById('roiGoalCustom');
     const reachEl = document.getElementById('roiReach');
     const leadsEl = document.getElementById('roiLeads');
     const mixEl = document.getElementById('roiMix');
@@ -487,32 +489,49 @@ if (chatMicBtn) {
       local: 'Local Business / Clinic',
       d2c: 'Startup / D2C Brand',
       b2b: 'B2B / Real Estate',
+      custom: 'Custom Business',
     };
     const goalMix = {
       seo: 'GBP + City SEO + Blogs',
       social: 'Reels + Shorts + Carousels',
       ads: 'Meta/Google Ads + Funnel',
+      custom: 'Custom Growth Strategy',
     };
 
+    function setGroupPill(groupName, val) {
+      const groupEl = estimator.querySelector(`.roi-pills[data-group="${groupName}"]`);
+      if (!groupEl) return;
+      groupEl.querySelectorAll('.roi-pill').forEach((b) => {
+        b.classList.toggle('active', b.getAttribute('data-val') === val);
+      });
+    }
+
     function updateEstimator() {
-      const factor = state.budget / 25000;
+      const safeBudget = Math.max(5000, Number(state.budget) || 35000);
+      const factor = safeBudget / 25000;
       const bizMult = state.biz === 'd2c' ? 1.35 : state.biz === 'b2b' ? 0.85 : 1.0;
       const reachMin = Math.round(28 * factor * bizMult);
       const reachMax = Math.round(58 * factor * bizMult);
-      const leadsMin = Math.max(15, Math.round(20 * factor * (state.goal === 'ads' ? 1.35 : 1.0)));
-      const leadsMax = Math.max(30, Math.round(45 * factor * (state.goal === 'ads' ? 1.4 : 1.05)));
+      const leadsMin = Math.max(12, Math.round(20 * factor * (state.goal === 'ads' ? 1.35 : 1.0)));
+      const leadsMax = Math.max(25, Math.round(45 * factor * (state.goal === 'ads' ? 1.4 : 1.05)));
 
-      if (budgetDisplay) budgetDisplay.textContent = `₹${state.budget.toLocaleString('en-IN')} / mo`;
+      const activeBizText = state.bizCustom.trim()
+        ? state.bizCustom.trim()
+        : bizLabels[state.biz] || 'Local Business';
+      const activeGoalText = state.goalCustom.trim()
+        ? state.goalCustom.trim()
+        : goalMix[state.goal] || 'Full-Funnel Growth';
+
       if (reachEl) reachEl.textContent = `${reachMin}K – ${reachMax}K`;
       if (leadsEl) leadsEl.textContent = `${leadsMin} – ${leadsMax}`;
-      if (mixEl) mixEl.textContent = goalMix[state.goal] || 'Full-Funnel Growth';
+      if (mixEl) mixEl.textContent = activeGoalText;
 
       if (waBtn) {
         const msg =
           `Hi The Globo Adverts, I used your 2027 ROI Estimator:\n` +
-          `• Business: ${bizLabels[state.biz]}\n` +
-          `• Focus: ${goalMix[state.goal]}\n` +
-          `• Monthly Budget: ₹${state.budget.toLocaleString('en-IN')}\n` +
+          `• Business: ${activeBizText}\n` +
+          `• Focus: ${activeGoalText}\n` +
+          `• Monthly Budget: ₹${safeBudget.toLocaleString('en-IN')}\n` +
           `Please share a custom growth roadmap!`;
         waBtn.href = `https://wa.me/919310028162?text=${encodeURIComponent(msg)}`;
       }
@@ -522,20 +541,62 @@ if (chatMicBtn) {
       const groupName = groupEl.getAttribute('data-group');
       groupEl.querySelectorAll('.roi-pill').forEach((btn) => {
         btn.addEventListener('click', () => {
-          groupEl.querySelectorAll('.roi-pill').forEach((b) => b.classList.remove('active'));
-          btn.classList.add('active');
-          state[groupName] = btn.getAttribute('data-val');
+          const val = btn.getAttribute('data-val');
+          setGroupPill(groupName, val);
+          state[groupName] = val;
+          if (val !== 'custom') {
+            if (groupName === 'biz' && bizCustomEl) { bizCustomEl.value = ''; state.bizCustom = ''; }
+            if (groupName === 'goal' && goalCustomEl) { goalCustomEl.value = ''; state.goalCustom = ''; }
+          } else {
+            if (groupName === 'biz' && bizCustomEl) bizCustomEl.focus();
+            if (groupName === 'goal' && goalCustomEl) goalCustomEl.focus();
+          }
           updateEstimator();
         });
       });
     });
 
-    if (budgetEl) {
-      budgetEl.addEventListener('input', () => {
-        state.budget = Number(budgetEl.value) || 35000;
+    if (bizCustomEl) {
+      bizCustomEl.addEventListener('input', () => {
+        state.bizCustom = bizCustomEl.value;
+        if (bizCustomEl.value.trim()) {
+          state.biz = 'custom';
+          setGroupPill('biz', 'custom');
+        }
         updateEstimator();
       });
     }
+
+    if (goalCustomEl) {
+      goalCustomEl.addEventListener('input', () => {
+        state.goalCustom = goalCustomEl.value;
+        if (goalCustomEl.value.trim()) {
+          state.goal = 'custom';
+          setGroupPill('goal', 'custom');
+        }
+        updateEstimator();
+      });
+    }
+
+    if (budgetEl) {
+      budgetEl.addEventListener('input', () => {
+        state.budget = Number(budgetEl.value) || 35000;
+        if (budgetNumEl) budgetNumEl.value = state.budget;
+        updateEstimator();
+      });
+    }
+
+    if (budgetNumEl) {
+      budgetNumEl.addEventListener('input', () => {
+        const val = Number(budgetNumEl.value) || 0;
+        if (val >= 5000) {
+          state.budget = val;
+          if (budgetEl) budgetEl.value = Math.min(150000, Math.max(15000, val));
+          updateEstimator();
+        }
+      });
+    }
+
     updateEstimator();
   }
 
@@ -547,4 +608,57 @@ if (chatMicBtn) {
       baSlider.style.setProperty('--ba-pos', `${baRange.value}%`);
     });
   }
+})();
+
+
+// =========================================================
+// Header Active Scroll-Spy Highlight
+// =========================================================
+(function () {
+  const navAnchors = Array.from(
+    document.querySelectorAll('.nav-links a[href^="#"]:not(.nav-cta)')
+  );
+  if (!navAnchors.length) return;
+
+  const sections = navAnchors
+    .map((a) => {
+      const id = a.getAttribute('href').slice(1);
+      const el = document.getElementById(id);
+      return el ? { id, el, link: a } : null;
+    })
+    .filter(Boolean);
+
+  function setActive(id) {
+    navAnchors.forEach((a) => {
+      const match = a.getAttribute('href') === `#${id}`;
+      a.classList.toggle('nav-active', match);
+    });
+  }
+
+  navAnchors.forEach((a) => {
+    a.addEventListener('click', () => {
+      const id = a.getAttribute('href').slice(1);
+      if (id) setActive(id);
+    });
+  });
+
+  let ticking = false;
+  function onScroll() {
+    if (ticking) return;
+    ticking = true;
+    window.requestAnimationFrame(() => {
+      const scrollPos = window.scrollY + 140;
+      let current = sections[0] ? sections[0].id : 'home';
+      for (const s of sections) {
+        if (s.el.offsetTop <= scrollPos) {
+          current = s.id;
+        }
+      }
+      setActive(current);
+      ticking = false;
+    });
+  }
+
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
 })();
