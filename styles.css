@@ -3201,12 +3201,12 @@ body.br-lock {
   color: var(--text-muted);
 }
 .ba-after {
-  background: linear-gradient(135deg, rgba(16, 185, 129, 0.14), rgba(245, 158, 11, 0.1));
+  background: linear-gradient(135deg, #0c1f1a 0%, #0f1118 100%);
 }
 .ba-before {
   position: absolute;
   inset: 0;
-  background: linear-gradient(135deg, rgba(239, 68, 68, 0.14), rgba(15, 17, 24, 0.96));
+  background: linear-gradient(135deg, #241016 0%, #0f1118 100%);
   clip-path: inset(0 calc(100% - var(--ba-pos, 52%)) 0 0);
 }
 .ba-tag {
